@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <title>MedLens</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --info: #38bdf8;
+      --nav-h: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 14px 12px;
+      padding-top: calc(10px + env(safe-area-inset-top));
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #020617;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #020617;
+    }
+
+    .sos-btn {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 112px 0 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .search-controls {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn.accent {
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .icon-btn.listening {
+      color: #fff;
+      background: var(--danger);
+    }
+
+    .search-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 48px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.85);
+      max-height: 55vh;
+      overflow-y: auto;
+      z-index: 200;
+      display: none;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .drop-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1e293b;
+      background: #0f172a;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .drop-item:last-child { border-bottom: none; }
+    .drop-item:active { background: #1e293b; }
+    .drop-brand { font-weight: 700; font-size: 14px; color: #fff; }
+    .drop-generic { font-size: 12px; color: var(--accent); margin-top: 2px; }
+    .drop-price { text-align: right; flex-shrink: 0; }
+    .drop-price strong { display: block; color: var(--accent); font-size: 14px; }
+    .drop-price s { font-size: 11px; color: var(--muted); }
+
+    mark {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-card strong { display: block; font-size: 16px; color: var(--accent); }
+    .stat-card span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .scan-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scan-banner-text strong { display: block; font-size: 13px; color: #f8fafc; }
+    .scan-banner-text span { font-size: 11px; color: #cbd5e1; }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #020617;
+    }
+
+    .list-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sort-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+
+    .med-grid { display: flex; flex-direction: column; gap: 10px; }
+
+    .med-card {
+      background: var(--surface);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-cat { background: #1e293b; color: #cbd5e1; }
+    .badge-rx { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-otc { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-info { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .med-brand { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+    .med-use { margin: 3px 0 8px; font-size: 12px; color: var(--muted); }
+
+    .salt-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .salt-box small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .salt-box div { font-size: 13px; font-weight: 600; color: #e2e8f0; margin-top: 2px; }
+
+    .price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price-info strong { font-size: 16px; color: var(--accent); }
+    .price-info s { font-size: 12px; color: var(--muted); margin-left: 6px; }
+    .save-pill { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+
+    .btn {
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-sm { min-height: 34px; font-size: 12px; padding: 0 10px; border-radius: 8px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #020617; }
+    .btn-wa { background: #22c55e; border-color: #22c55e; color: #022c22; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-info { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+    .btn-full { width: 100%; margin-top: 10px; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-card h2, .section-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .section-card p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+    .fa-steps { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #e2e8f0; }
+    .fa-steps li { margin-bottom: 6px; }
+    .sos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .alert-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 15px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .map-frame { width: 100%; height: 220px; border: 1px solid var(--border); border-radius: 12px; background: #020617; margin: 10px 0; }
+
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #020617; }
+    .stepper button { width: 32px; height: 32px; border: none; background: var(--surface-2); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .stepper span { min-width: 26px; text-align: center; font-size: 13px; font-weight: 700; }
+
+    .bar-track { width: 100%; height: 10px; background: #020617; border-radius: 999px; overflow: hidden; margin: 4px 0 8px; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .fa-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fa-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .fa-svg {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cpr-box {
+      background: #020617;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cpr-pulse {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.2);
+      border: 2px solid var(--danger);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fca5a5;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+
+    .cpr-pulse.beat {
+      transform: scale(1.16);
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .alt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      margin-top: 6px;
+    }
+
+    .med-id-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .med-id-cell {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .med-id-cell small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .med-id-cell strong { font-size: 13px; color: #f8fafc; }
+
+    .kendra-card {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 11px;
+      padding: 11px;
+      margin-top: 8px;
+    }
+
+    .kendra-card strong { display: block; font-size: 14px; color: #fff; }
+    .kendra-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #020617;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      padding: 4px 2px;
+    }
+
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
+
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: 12%;
+      background: var(--accent);
+      color: #020617;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .modal-close { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #020617; color: #fff; font-size: 18px; cursor: pointer; }
+
+    .token-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    @media print {
+      .app-header, .bottom-nav, .no-print { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .section-card, .med-card { border: 1px solid #ccc; background: #fff; color: #000; }
+      .med-brand { color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <h1>MedLens</h1>
+          <span id="uiSubtitle">Offline Generic Finder</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn" id="langBtn" type="button">EN / हिं</button>
+        <a class="pill-btn sos-btn" href="tel:108">108</a>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input id="searchInput" class="search-input" type="search" autocomplete="off" placeholder="Search brand, salt, or use..." />
+      <div class="search-controls">
+        <button id="clearSearchBtn" class="icon-btn" type="button" style="display:none;" aria-label="Clear">&times;</button>
+        <button id="scanBtn" class="icon-btn accent" type="button" aria-label="Scan Medicine Strip" title="Scan Medicine Strip">&#128247;</button>
+        <button id="micBtn" class="icon-btn" type="button" aria-label="Voice Search">&#127908;</button>
+      </div>
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MEDICINES TAB -->
+    <section id="tab-meds" class="tab-panel active">
+      <div class="stats-row">
+        <div class="stat-card">
+          <strong id="statCount">500</strong>
+          <span id="lblStatMeds">Medicines</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statSavings">0%</strong>
+          <span id="lblStatSave">Avg Savings</span>
+        </div>
+        <div class="stat-card">
+          <strong id="lblStatOffVal">Offline</strong>
+          <span id="lblStatOff">Ready</span>
+        </div>
+      </div>
+
+      <div class="scan-banner">
+        <div class="scan-banner-text">
+          <strong id="lblScanTitle">Scan Medicine Strip (OCR)</strong>
+          <span id="lblScanSub">Snap a strip or prescription to find its generic salt</span>
+        </div>
+        <button id="bannerScanBtn" class="btn btn-primary btn-sm" type="button">&#128247; <span id="lblScanCta">Scan</span></button>
+      </div>
+
+      <div id="categoryChips" class="chips-scroll"></div>
+
+      <div class="list-meta">
+        <span id="showingCount">Showing 0 of 0</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="name">Brand A–Z</option>
+          <option value="savings">Highest Savings %</option>
+          <option value="price">Lowest Generic ₹</option>
+        </select>
+      </div>
+
+      <div id="medGrid" class="med-grid"></div>
+      <button id="loadMoreBtn" class="btn btn-full" type="button" style="display:none;">Load More</button>
+    </section>
+
+    <!-- FIRST-AID & SOS TAB -->
+    <section id="tab-firstaid" class="tab-panel">
+      <div class="section-card">
+        <h2 id="lblHelplines">Emergency Helplines</h2>
+        <div class="sos-grid">
+          <a class="btn btn-danger" href="tel:108">&#128657; <span id="lblAmb">108 Ambulance</span></a>
+          <a class="btn" href="tel:102">&#128118; <span id="lblMat">102 Maternal</span></a>
+          <a class="btn" href="tel:112">&#128680; <span id="lblNat">112 National</span></a>
+          <a class="btn" href="tel:18001808080">&#128138; <span id="lblJan">Jan Aushadhi</span></a>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 id="lblMedIdTitle" style="margin:0;">Emergency Medical ID</h3>
+          <button id="toggleMedIdEditBtn" class="pill-btn" type="button">Edit</button>
+        </div>
+        <div id="medIdDisplay"></div>
+        <div id="medIdForm" style="display:none;">
+          <div class="field-row">
+            <input id="idName" class="input-field" type="text" placeholder="Full Name" />
+            <select id="idBlood" class="input-field">
+              <option value="">Blood Group</option>
+              <option>O+</option><option>O-</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <input id="idAllergies" class="input-field" type="text" placeholder="Drug Allergies (e.g. Penicillin, Sulfa)" />
+          <input id="idConditions" class="input-field" type="text" placeholder="Chronic Conditions (e.g. Diabetes, BP, Asthma)" />
+          <div class="field-row">
+            <input id="idIceName" class="input-field" type="text" placeholder="ICE Contact Name" />
+            <input id="idIcePhone" class="input-field" type="tel" placeholder="ICE Phone" />
+          </div>
+          <button id="saveMedIdBtn" class="btn btn-primary btn-full" type="button">Save Medical ID</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3 id="lblSavedContacts">Saved Local Contacts</h3>
+        <div id="sosContactsList"></div>
+        <input id="sosName" class="input-field" type="text" placeholder="Name (e.g. Dr. Sharma / PHC)" />
+        <input id="sosPhone" class="input-field" type="tel" placeholder="Phone number" />
+        <button id="addSosBtn" class="btn btn-primary btn-full" type="button">Save Emergency Contact</button>
+      </div>
+
+      <div id="firstAidList"></div>
+    </section>
+
+    <!-- CALCULATORS (ORS + PEDIATRIC DOSE) TAB -->
+    <section id="tab-ors" class="tab-panel">
+      <div class="section-card">
+        <h2 id="lblOrsTitle">WHO Plan B ORS Calculator</h2>
+        <p id="lblOrsDesc">Estimate oral rehydration fluid needed over 4 hours for mild-to-moderate dehydration from diarrhea.</p>
+        <input id="orsWeight" class="input-field" type="number" min="3" max="120" value="12" placeholder="Weight in kg" />
+        <button id="calcOrsBtn" class="btn btn-primary btn-full" type="button">Calculate ORS Dose</button>
+        <div id="orsResult" class="salt-box" style="margin-top:10px; display:none;"></div>
+      </div>
+
+      <div class="section-card">
+        <h2 id="lblPedTitle">Pediatric Fever Dose Estimator</h2>
+        <p id="lblPedDesc">Weight-based single dose guide for common pediatric fever syrups/drops. Always verify with a pediatrician.</p>
+        <div class="field-row">
+          <input id="pedWeight" class="input-field" type="number" min="3" max="60" value="12" placeholder="Child weight (kg)" />
+          <select id="pedDrug" class="input-field">
+            <option value="pcm125">Paracetamol 125mg/5mL</option>
+            <option value="pcm250">Paracetamol 250mg/5mL</option>
+            <option value="pcmDrop">Paracetamol Drops 100mg/mL</option>
+            <option value="ibu100">Ibuprofen 100mg/5mL (&gt;6 mo)</option>
+          </select>
+        </div>
+        <button id="calcPedBtn" class="btn btn-primary btn-full" type="button">Estimate Safe Dose</button>
+        <div id="pedResult" class="salt-box" style="margin-top:10px; display:none;"></div>
+      </div>
+
+      <div class="section-card">
+        <h3 id="lblRedFlagTitle">Red-Flag Warning Signs</h3>
+        <p id="lblRedFlagSub">Go to the nearest PHC or hospital immediately if you notice:</p>
+        <ul id="redFlagList" class="fa-steps"></ul>
+      </div>
+    </section>
+
+    <!-- KENDRAS TAB -->
+    <section id="tab-maps" class="tab-panel">
+      <div class="section-card">
+        <h2 id="lblMapTitle">Jan Aushadhi Kendra Finder</h2>
+        <p id="lblMapDesc">Search by city, area, or pincode for live map results and offline directory matches.</p>
+        <input id="mapQuery" class="input-field" type="text" value="Haridwar" placeholder="Enter city or pincode" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button id="searchMapBtn" class="btn btn-primary" type="button">Search Map</button>
+          <button id="gpsMapBtn" class="btn" type="button">&#128205; <span id="lblUseGps">Use GPS</span></button>
+        </div>
+        <div class="chips-scroll" style="margin-top:10px; margin-bottom:0;">
+          <button class="chip map-chip" type="button" data-loc="Haridwar">Haridwar</button>
+          <button class="chip map-chip" type="button" data-loc="BHEL Township Haridwar">BHEL Township</button>
+          <button class="chip map-chip" type="button" data-loc="Ranipur Haridwar">Ranipur</button>
+          <button class="chip map-chip" type="button" data-loc="Rishikesh">Rishikesh</button>
+          <button class="chip map-chip" type="button" data-loc="Dehradun">Dehradun</button>
+          <button class="chip map-chip" type="button" data-loc="Delhi">Delhi</button>
+          <button class="chip map-chip" type="button" data-loc="Mumbai">Mumbai</button>
+        </div>
+        <iframe id="gmapFrame" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Jan+Aushadhi+Kendra+near+Haridwar&output=embed"></iframe>
+        <a id="openGmapsLink" class="btn btn-full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jan+Aushadhi+Kendra+near+Haridwar">Open in Google Maps</a>
+      </div>
+
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <h3 id="lblOfflineDirTitle" style="margin:0;">Offline Kendra Directory</h3>
+          <a class="pill-btn" href="tel:18001808080">&#128222; 1800-180-8080</a>
+        </div>
+        <p id="lblOfflineDirSub">Works without internet — filter by city, landmark, or pincode.</p>
+        <input id="offlineKendraSearch" class="input-field" type="search" placeholder="Filter offline directory (e.g. Haridwar, 249401, Delhi)..." />
+        <div id="offlineKendraList"></div>
+      </div>
+    </section>
+
+    <!-- SAVED + FAMILY PROFILES + REMINDERS TAB -->
+    <section id="tab-saved" class="tab-panel">
+      <div class="section-card no-print" style="padding:11px 13px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong id="lblFamilyTitle" style="font-size:13px;">Family Profile</strong>
+          <button id="addProfileBtn" class="pill-btn" type="button">+ Add Member</button>
+        </div>
+        <div id="profileChips" class="chips-scroll" style="margin-bottom:0;"></div>
+      </div>
+
+      <div id="safetyAlertsWrap"></div>
+
+      <div class="section-card" id="savingsSummaryCard">
+        <h2 id="lblSavingsHeading">Monthly Family Savings</h2>
+        <div id="savingsTotals" style="font-size:13px;"></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;" class="no-print">
+          <button id="whatsappSlipBtn" class="btn btn-wa" type="button">&#128242; <span id="lblWaSlip">WhatsApp Slip</span></button>
+          <button id="printSlipBtn" class="btn btn-primary" type="button">&#128424; <span id="lblPrintSlip">Print Slip</span></button>
+        </div>
+        <button id="clearSavedBtn" class="btn btn-danger btn-full no-print" type="button">Clear Current Profile</button>
+      </div>
+
+      <div id="savedList" class="med-grid"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="meds" type="button">
+      <span class="ico">&#128138;</span>
+      <span id="navMeds">Medicines</span>
+    </button>
+    <button class="nav-btn" data-tab="firstaid" type="button">
+      <span class="ico">&#128657;</span>
+      <span id="navFa">First-Aid</span>
+    </button>
+    <button class="nav-btn" data-tab="ors" type="button">
+      <span class="ico">&#128167;</span>
+      <span id="navCalc">Calc / ORS</span>
+    </button>
+    <button class="nav-btn" data-tab="maps" type="button">
+      <span class="ico">&#128205;</span>
+      <span id="navMaps">Kendras</span>
+    </button>
+    <button class="nav-btn" data-tab="saved" type="button">
+      <span class="ico">&#128278;</span>
+      <span id="navSaved">Saved</span>
+      <span id="savedBadge" class="nav-badge" style="display:none;">0</span>
+    </button>
+  </nav>
+
+  <!-- MEDICINE DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="modalBadges" class="badges"></div>
+          <h2 id="modalBrand" style="margin:0; font-size:20px;"></h2>
+        </div>
+        <button id="modalClose" class="modal-close" type="button">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- OCR STRIP SCANNER MODAL -->
+  <div id="scanModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="lblScanModalTitle" style="margin:0; font-size:18px;">Scan Medicine Strip</h2>
+          <p id="lblScanModalSub" style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Take a clear close-up photo of the medicine strip or printed prescription.</p>
+        </div>
+        <button id="scanModalClose" class="modal-close" type="button">&times;</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+        <button id="scanCameraBtn" class="btn btn-primary" type="button">&#128247; Camera</button>
+        <button id="scanGalleryBtn" class="btn" type="button">&#128444; Gallery</button>
+      </div>
+      <div id="scanStatus" class="salt-box" style="display:none;"></div>
+      <div id="scanResults"></div>
+    </div>
+  </div>
+
+  <!-- PILL & REFILL REMINDER MODAL -->
+  <div id="reminderModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="remModalTitle" style="margin:0; font-size:18px;">Pill &amp; Refill Reminder</h2>
+          <p id="remModalMed" style="margin:4px 0 0; font-size:12px; color:#6ee7b7;"></p>
+        </div>
+        <button id="remModalClose" class="modal-close" type="button">&times;</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="chip rem-preset" type="button" data-time="08:00">Morning 08:00</button>
+        <button class="chip rem-preset" type="button" data-time="14:00">Afternoon 14:00</button>
+        <button class="chip rem-preset" type="button" data-time="21:00">Night 21:00</button>
+      </div>
+      <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:4px;" id="lblRemTime">Daily Alarm Time</label>
+      <input id="remTimeInput" class="input-field" type="time" value="08:00" />
+      <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:4px;" id="lblRemRefill">Days of Stock Remaining (Optional)</label>
+      <input id="remDaysInput" class="input-field" type="number" min="0" max="180" placeholder="e.g. 15" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+        <button id="saveRemBtn" class="btn btn-primary" type="button">Save Alarm</button>
+        <button id="deleteRemBtn" class="btn btn-danger" type="button">Remove Alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="medicines.js"></script>
+  <script>
+    const I18N = {
+      en: {
+        subtitle: "Offline Generic Finder",
+        searchPh: "Search brand, salt, or use...",
+        statMeds: "Medicines",
+        statSave: "Avg Savings",
+        statOffVal: "Offline",
+        statOff: "Ready",
+        scanTitle: "Scan Medicine Strip (OCR)",
+        scanSub: "Snap a strip or prescription to find its generic salt",
+        scanCta: "Scan",
+        navMeds: "Medicines",
+        navFa: "First-Aid",
+        navCalc: "Calc / ORS",
+        navMaps: "Kendras",
+        navSaved: "Saved",
+        sortName: "Brand A–Z",
+        sortSavings: "Highest Savings %",
+        sortPrice: "Lowest Generic ₹",
+        rx: "Rx Required",
+        otc: "OTC",
+        genericSalt: "Generic Salt",
+        activeSalt: "Active Generic Salt",
+        commonUse: "Common Use",
+        viewDetails: "View Details",
+        save: "Save",
+        saved: "Saved",
+        loadMore: "Load More",
+        noMatch: "No matching medicines found.",
+        saveAmt: "Save",
+        disclaimer: "Disclaimer: Informational only. Confirm dosage and substitutions with a licensed doctor or pharmacist.",
+        sameSaltTitle: "Same-Salt Alternatives (Cheapest First)",
+        noSameSalt: "No other brand with this exact salt in catalog.",
+        addToList: "Save Generic Salt to Checklist",
+        removeFromList: "Remove from Saved Checklist",
+        setReminder: "Set Pill Reminder",
+        helplines: "Emergency Helplines",
+        amb: "108 Ambulance",
+        mat: "102 Maternal",
+        nat: "112 National",
+        jan: "Jan Aushadhi",
+        medIdTitle: "Emergency Medical ID",
+        savedContacts: "Saved Local Contacts",
+        saveContact: "Save Emergency Contact",
+        listen: "Listen",
+        orsTitle: "WHO Plan B ORS Calculator",
+        orsDesc: "Estimate oral rehydration fluid needed over 4 hours for mild-to-moderate dehydration from diarrhea.",
+        calcOrs: "Calculate ORS Dose",
+        pedTitle: "Pediatric Fever Dose Estimator",
+        pedDesc: "Weight-based single dose guide for common pediatric fever syrups/drops. Always verify with a pediatrician.",
+        calcPed: "Estimate Safe Dose",
+        redFlagTitle: "Red-Flag Warning Signs",
+        redFlagSub: "Go to the nearest PHC or hospital immediately if you notice:",
+        redFlags: [
+          "High fever lasting more than 3 days or stiff neck",
+          "Difficulty breathing, chest pain, or bluish lips",
+          "Blood in vomit or stool, or unable to keep liquids down",
+          "Extreme drowsiness, confusion, or fainting"
+        ],
+        mapTitle: "Jan Aushadhi Kendra Finder",
+        mapDesc: "Search by city, area, or pincode for live map results and offline directory matches.",
+        searchMap: "Search Map",
+        useGps: "Use GPS",
+        openGmaps: "Open in Google Maps",
+        offlineDirTitle: "Offline Kendra Directory",
+        offlineDirSub: "Works without internet — filter by city, landmark, or pincode.",
+        familyTitle: "Family Profile",
+        addMember: "+ Add Member",
+        savingsHeading: "Monthly Family Savings",
+        waSlip: "WhatsApp Slip",
+        printSlip: "Print Slip",
+        clearProfile: "Clear Current Profile",
+        emptySaved: "Save medicines from the list to estimate monthly savings, set pill alarms, and share a pharmacy slip.",
+        cprStart: "Start 110 BPM",
+        cprStop: "Stop Metronome",
+        cprPush: "Push hard & fast (5–6 cm)",
+        cprBreathe: "Give 2 Rescue Breaths!"
+      },
+      hi: {
+        subtitle: "ऑफलाइन जेनेरिक दवा खोजक",
+        searchPh: "ब्रांड, सॉल्ट या बीमारी खोजें...",
+        statMeds: "दवाइयाँ",
+        statSave: "औसत बचत",
+        statOffVal: "ऑफलाइन",
+        statOff: "तैयार",
+        scanTitle: "दवा का पत्ता स्कैन करें (OCR)",
+        scanSub: "पत्ते या पर्ची की फोटो लें और जेनेरिक सॉल्ट पाएं",
+        scanCta: "स्कैन",
+        navMeds: "दवाइयाँ",
+        navFa: "प्राथमिक उपचार",
+        navCalc: "खुराक / ORS",
+        navMaps: "केंद्र",
+        navSaved: "सेव सूची",
+        sortName: "नाम A–Z",
+        sortSavings: "सर्वाधिक बचत %",
+        sortPrice: "सबसे कम कीमत ₹",
+        rx: "डॉक्टर की पर्ची",
+        otc: "बिना पर्ची",
+        genericSalt: "जेनेरिक सॉल्ट",
+        activeSalt: "मुख्य जेनेरिक सॉल्ट",
+        commonUse: "सामान्य उपयोग",
+        viewDetails: "विवरण देखें",
+        save: "सेव करें",
+        saved: "सेव है",
+        loadMore: "और देखें",
+        noMatch: "कोई मिलती-जुलती दवा नहीं मिली।",
+        saveAmt: "बचत",
+        disclaimer: "चेतावनी: यह केवल जानकारी के लिए है। दवा बदलने या खुराक तय करने से पहले डॉक्टर या फार्मासिस्ट से सलाह लें।",
+        sameSaltTitle: "एक ही सॉल्ट के अन्य विकल्प (सस्ते से महंगे)",
+        noSameSalt: "इस सटीक सॉल्ट का कोई अन्य ब्रांड सूची में नहीं है।",
+        addToList: "सेव सूची में जोड़ें",
+        removeFromList: "सेव सूची से हटाएं",
+        setReminder: "दवा अलार्म लगाएं",
+        helplines: "आपातकालीन हेल्पलाइन",
+        amb: "108 एम्बुलेंस",
+        mat: "102 मातृ सेवा",
+        nat: "112 राष्ट्रीय",
+        jan: "जन औषधि",
+        medIdTitle: "आपातकालीन मेडिकल आईडी",
+        savedContacts: "सेव किए गए संपर्क",
+        saveContact: "आपातकालीन नंबर सेव करें",
+        listen: "सुनें",
+        orsTitle: "WHO प्लान B ORS कैलकुलेटर",
+        orsDesc: "दस्त से हल्के या मध्यम डिहाइड्रेशन में 4 घंटे के लिए आवश्यक ORS घोल की मात्रा जानें।",
+        calcOrs: "ORS मात्रा निकालें",
+        pedTitle: "बच्चों के बुखार की खुराक (अनुमानित)",
+        pedDesc: "बच्चे के वजन के अनुसार पैरासिटामोल/इबुप्रोफेन सिरप की खुराक जानें। डॉक्टर से पुष्टि अवश्य करें।",
+        calcPed: "सुरक्षित खुराक निकालें",
+        redFlagTitle: "खतरे के लक्षण (तुरंत अस्पताल जाएं)",
+        redFlagSub: "इनमें से कोई भी लक्षण दिखे तो तुरंत नजदीकी PHC या अस्पताल जाएं:",
+        redFlags: [
+          "3 दिन से अधिक तेज बुखार या गर्दन में अकड़न",
+          "सांस लेने में कठिनाई, सीने में दर्द, या होंठ नीले पड़ना",
+          "उल्टी या दस्त में खून आना, या बिल्कुल पानी न टिकना",
+          "अत्यधिक सुस्ती, बेहोशी, या चक्कर आना"
+        ],
+        mapTitle: "जन औषधि केंद्र खोजें",
+        mapDesc: "शहर, क्षेत्र या पिनकोड से मैप और ऑफलाइन डायरेक्टरी में केंद्र खोजें।",
+        searchMap: "मैप खोजें",
+        useGps: "GPS उपयोग",
+        openGmaps: "Google Maps में खोलें",
+        offlineDirTitle: "ऑफलाइन जन औषधि डायरेक्टरी",
+        offlineDirSub: "बिना इंटरनेट के भी शहर, क्षेत्र या पिनकोड से खोजें।",
+        familyTitle: "परिवार प्रोफ़ाइल",
+        addMember: "+ सदस्य जोड़ें",
+        savingsHeading: "मासिक पारिवारिक बचत",
+        waSlip: "WhatsApp पर्ची",
+        printSlip: "पर्ची प्रिंट करें",
+        clearProfile: "इस प्रोफ़ाइल की सूची साफ करें",
+        emptySaved: "मासिक बचत देखने, दवा का अलार्म लगाने और फार्मेसी पर्ची भेजने के लिए दवाइयाँ सेव करें।",
+        cprStart: "110 BPM शुरू करें",
+        cprStop: "मेट्रोनोम रोकें",
+        cprPush: "तेज़ और गहरा दबाएं (5–6 सेमी)",
+        cprBreathe: "2 बार बचाव साँस दें!"
+      }
+    };
+
+    const CAT_HI = {
+      "All": "सभी",
+      "Pain & Fever": "दर्द और बुखार",
+      "Gastrointestinal": "पेट और पाचन",
+      "Antibiotics": "एंटीबायोटिक",
+      "Cold & Allergy": "सर्दी और एलर्जी",
+      "Respiratory": "श्वसन / दमा",
+      "Cardiovascular": "हृदय और बीपी",
+      "Diabetes & Thyroid": "शुगर और थायराइड",
+      "Supplements": "विटामिन और सप्लीमेंट",
+      "Dermatology": "त्वचा रोग",
+      "Eye & ENT": "आंख, कान, गला",
+      "Neurology": "नसें और मस्तिष्क",
+      "Urology": "किडनी और मूत्र"
+    };
+
+    const FIRST_AID = [
+      {
+        id: "cpr",
+        title: "CPR (Cardiac Arrest)",
+        titleHi: "सीपीआर (दिल की धड़कन रुकना)",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ef4444" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.2 1 4 2.3C12.8 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/><path d="M7 12h2l1.5-3 2 6 1.5-3h3"/></svg>',
+        steps: [
+          "Check response and breathing. If unresponsive and not breathing normally, call 108 immediately.",
+          "Place the person flat on their back on a firm surface.",
+          "Place the heel of one hand on the center of the chest, lock your other hand on top.",
+          "Push hard (5–6 cm deep) and fast at 100–120 beats/minute (use the metronome below). Give 30 compressions, then 2 rescue breaths if trained (or continuous hands-only CPR)."
+        ],
+        stepsHi: [
+          "व्यक्ति को हिलाकर जांचें और सांस देखें। यदि कोई प्रतिक्रिया या सामान्य सांस न हो तो तुरंत 108 पर कॉल करें।",
+          "व्यक्ति को किसी सख्त और समतल सतह पर पीठ के बल सीधा लिटाएं।",
+          "एक हाथ की हथेली छाती के ठीक बीच में रखें और दूसरे हाथ की उंगलियां उसमें फंसाएं।",
+          "तेज़ी से और गहराई (5–6 सेमी) से 100–120 बार/मिनट दबाएं (नीचे मेट्रोनोम चालू करें)। 30 बार दबाने के बाद 2 साँस दें या लगातार चेस्ट कम्प्रेशन जारी रखें।"
+        ]
+      },
+      {
+        id: "snake",
+        title: "Snakebite",
+        titleHi: "सांप का काटना",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#10b981" stroke-width="2"><path d="M4 17c2-4 5-4 7 0s5 4 7 0c1-2 2-5 0-8-2-3-6-3-8 0"/></svg>',
+        steps: [
+          "Keep the person calm and still to slow venom spread.",
+          "Remove rings, watches, or tight clothing near the bite.",
+          "Do NOT cut the wound, suck venom, or tie a tight tourniquet.",
+          "Keep the bitten limb at or below heart level and rush to a hospital for anti-venom."
+        ],
+        stepsHi: [
+          "व्यक्ति को शांत और स्थिर रखें ताकि जहर शरीर में धीरे फैले।",
+          "काटे गए स्थान के पास से अंगूठी, घड़ी या तंग कपड़े उतार दें।",
+          "घाव को बिल्कुल न काटें, मुंह से जहर न चूसें, और कसकर पट्टी न बांधें।",
+          "काटे गए अंग को हृदय के स्तर या नीचे रखें और एंटी-वेनम के लिए तुरंत अस्पताल ले जाएं।"
+        ]
+      },
+      {
+        id: "burn",
+        title: "Thermal Burns",
+        titleHi: "जलना (बर्न)",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M12 2c2 4 6 6 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 1-5 1-7z"/></svg>',
+        steps: [
+          "Hold the burn under cool (not ice-cold) running water for 15–20 minutes.",
+          "Do NOT apply toothpaste, butter, oil, or turmeric.",
+          "Cover loosely with a clean, non-fluffy cotton cloth.",
+          "Do not pop blisters; seek medical help for large, deep, or facial burns."
+        ],
+        stepsHi: [
+          "जले हुए हिस्से को 15–20 मिनट तक सामान्य ठंडे (बर्फ नहीं) बहते पानी के नीचे रखें।",
+          "टूथपेस्ट, मक्खन, तेल या हल्दी बिल्कुल न लगाएं।",
+          "साफ और बिना रेशे वाले सूती कपड़े से हल्का ढक दें।",
+          "फफोले न फोड़ें; बड़ा, गहरा या चेहरे का घाव होने पर तुरंत डॉक्टर को दिखाएं।"
+        ]
+      },
+      {
+        id: "heat",
+        title: "Heatstroke",
+        titleHi: "लू लगना (हीटस्ट्रोक)",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fb923c" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+        steps: [
+          "Move the person to shade or a cool room immediately.",
+          "Loosen clothing and apply wet cool cloths to neck, armpits, and forehead.",
+          "Fan continuously and offer small sips of ORS only if fully awake.",
+          "Call 108 if the person is confused, vomiting, or unconscious."
+        ],
+        stepsHi: [
+          "व्यक्ति को तुरंत छांव या ठंडे कमरे में ले जाएं।",
+          "कपड़े ढीले करें और गर्दन, बगल व माथे पर गीली ठंडी पट्टियां रखें।",
+          "लगातार हवा करें और यदि व्यक्ति पूरी तरह होश में हो तो घूंट-घूंट ORS पिलाएं।",
+          "उल्टी, भ्रम या बेहोशी होने पर तुरंत 108 पर कॉल करें।"
+        ]
+      },
+      {
+        id: "choking",
+        title: "Choking (Adult / Child)",
+        titleHi: "गले में कुछ अटकना",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="7" r="3"/><path d="M7 20v-4a5 5 0 0 1 10 0v4M9 12l6 0"/></svg>',
+        steps: [
+          "If they can cough strongly, encourage coughing.",
+          "If silent or unable to breathe, give 5 firm back blows between shoulder blades.",
+          "Give 5 abdominal thrusts just above the navel (Heimlich maneuver).",
+          "Repeat cycles and call 108 immediately."
+        ],
+        stepsHi: [
+          "यदि व्यक्ति जोर से खांस पा रहा है, तो खांसते रहने को कहें।",
+          "यदि आवाज न निकले या सांस रुक जाए, तो कंधों के बीच पीठ पर 5 जोरदार थपकियां दें।",
+          "नाभि के ठीक ऊपर मुट्ठी रखकर अंदर और ऊपर की ओर 5 पेट के झटके (हेमलिक) दें।",
+          "वस्तु बाहर आने तक दोहराएं और तुरंत 108 पर कॉल करें।"
+        ]
+      },
+      {
+        id: "bleeding",
+        title: "Severe Bleeding Control",
+        titleHi: "तेज़ खून बहना रोकना",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ef4444" stroke-width="2"><path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/></svg>',
+        steps: [
+          "Apply firm, direct pressure on the wound using a clean cloth or sterile bandage.",
+          "Do NOT remove the cloth if blood soaks through — add another clean pad on top and keep pressing.",
+          "If possible, elevate the injured limb above heart level while maintaining pressure.",
+          "Keep the person warm and lying flat; rush to emergency care if bleeding does not slow within 10 minutes."
+        ],
+        stepsHi: [
+          "साफ कपड़े या पट्टी से घाव पर सीधा और मजबूत दबाव बनाएं।",
+          "कपड़ा खून से भीग जाए तो उसे हटाएं नहीं — उसके ऊपर दूसरा साफ कपड़ा रखकर दबाए रखें।",
+          "संभव हो तो घायल अंग को हृदय के स्तर से थोड़ा ऊपर उठाएं और दबाव बनाए रखें।",
+          "व्यक्ति को लिटा दें और यदि 10 मिनट में खून न रुके तो तुरंत अस्पताल ले जाएं।"
+        ]
+      },
+      {
+        id: "dogbite",
+        title: "Dog / Animal Bite",
+        titleHi: "कुत्ते या जानवर का काटना",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#eab308" stroke-width="2"><path d="M5 11l3-6 4 3 4-3 3 6v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/></svg>',
+        steps: [
+          "Immediately wash the wound under running tap water with soap for at least 15 minutes.",
+          "Apply Povidone-Iodine (Betadine) or antiseptic after thorough washing.",
+          "Do NOT cover tightly with chili powder, oil, lime, or herbal pastes.",
+          "Visit a PHC or hospital the same day for Anti-Rabies Vaccine (ARV) and tetanus check."
+        ],
+        stepsHi: [
+          "घाव को तुरंत बहते पानी और साबुन से कम से कम 15 मिनट तक अच्छी तरह धोएं।",
+          "धोने के बाद घाव पर बीटाडीन या एंटीसेप्टिक लगाएं।",
+          "घाव पर मिर्च, तेल, चूना या कोई घरेलू लेप बिल्कुल न लगाएं।",
+          "उसी दिन नजदीकी PHC या अस्पताल जाकर एंटी-रेबीज़ टीका (ARV) और टिटनेस लगवाएं।"
+        ]
+      },
+      {
+        id: "fainting",
+        title: "Fainting / Low Blood Sugar",
+        titleHi: "बेहोशी / शुगर कम होना",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+        steps: [
+          "Lay the person flat on their back and gently raise their legs by ~30 cm (1 foot).",
+          "Loosen tight collars/belts and ensure fresh air.",
+          "If they are diabetic and fully awake (sweating, shaking), immediately give 15g fast sugar (3 tsp sugar in water, glucose, or fruit juice).",
+          "Never pour water or food into an unconscious person's mouth — turn them onto their side and call 108."
+        ],
+        stepsHi: [
+          "व्यक्ति को पीठ के बल सीधा लिटाएं और पैर लगभग 1 फुट ऊपर उठाएं।",
+          "गले के बटन या बेल्ट ढीले करें और ताजी हवा आने दें।",
+          "यदि डायबिटीज़ का मरीज होश में है (पसीना, कंपकंपी), तो तुरंत 3 चम्मच चीनी/ग्लूकोज़ पानी में घोलकर या जूस दें।",
+          "बेहोश व्यक्ति के मुंह में पानी या कुछ भी न डालें — उन्हें करवट लिटाएं और 108 बुलाएं।"
+        ]
+      },
+      {
+        id: "seizure",
+        title: "Seizure / Fits",
+        titleHi: "मिर्गी का दौरा (फिट्स)",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>',
+        steps: [
+          "Clear hard or sharp objects away and place something soft under their head.",
+          "Gently roll the person onto their side (recovery position) to keep the airway clear.",
+          "Do NOT hold them down, put keys/spoons in their mouth, or make them smell shoes/onions.",
+          "Time the fit — call 108 if it lasts longer than 5 minutes or repeats without recovery."
+        ],
+        stepsHi: [
+          "आसपास से कठोर या नुकीली चीजें हटा दें और सिर के नीचे कोई मुलायम कपड़ा रखें।",
+          "सांस का रास्ता खुला रखने के लिए व्यक्ति को धीरे से करवट लिटा दें।",
+          "व्यक्ति को जबरदस्ती न पकड़ें, मुंह में चम्मच/चाबी न डालें और जूता या प्याज न सुंघाएं।",
+          "समय नोट करें — यदि दौरा 5 मिनट से अधिक चले या दोबारा आए तो तुरंत 108 पर कॉल करें।"
+        ]
+      },
+      {
+        id: "poison",
+        title: "Poisoning / Chemical Ingestion",
+        titleHi: "जहर या केमिकल पी लेना",
+        svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f43f5e" stroke-width="2"><path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"/></svg>',
+        steps: [
+          "Call 108 immediately and rush to the nearest hospital.",
+          "Do NOT force vomiting, especially if acid, bleach, kerosene, or pesticide was swallowed.",
+          "Bring the bottle, packet, or container label to the doctor so the exact antidote can be given.",
+          "If poison touched skin or eyes, rinse continuously with clean water for 15 minutes."
+        ],
+        stepsHi: [
+          "तुरंत 108 पर कॉल करें और नजदीकी अस्पताल ले जाएं।",
+          "जबरदस्ती उल्टी न करवाएं, खासकर यदि तेज़ाब, फिनायल, मिट्टी का तेल या कीटनाशक पिया हो।",
+          "दवा या केमिकल की बोतल/पैकेट डॉक्टर को दिखाने के लिए साथ ले जाएं।",
+          "यदि केमिकल त्वचा या आंख पर गिरा हो तो 15 मिनट तक साफ पानी से लगातार धोएं।"
+        ]
+      }
+    ];
+
+    const OFFLINE_KENDRAS = [
+      { city: "Haridwar", area: "District Hospital / HMG Campus", pincode: "249401", hours: "08:00 AM – 09:00 PM" },
+      { city: "Haridwar", area: "BHEL Township, Sector 1 Main Market", pincode: "249403", hours: "09:00 AM – 08:30 PM" },
+      { city: "Haridwar", area: "Ranipur More, Near Chandracharya Chowk", pincode: "249407", hours: "09:00 AM – 09:00 PM" },
+      { city: "Haridwar", area: "Jwalapur, Railway Road Market", pincode: "249407", hours: "09:00 AM – 08:30 PM" },
+      { city: "Haridwar", area: "Kankhal, Near Ramakrishna Mission Hospital", pincode: "249408", hours: "08:30 AM – 08:30 PM" },
+      { city: "Roorkee", area: "Civil Hospital Road, Near IIT Gate", pincode: "247667", hours: "09:00 AM – 09:00 PM" },
+      { city: "Rishikesh", area: "AIIMS Rishikesh Road, Virbhadra", pincode: "249203", hours: "08:00 AM – 10:00 PM" },
+      { city: "Rishikesh", area: "SPS Government Hospital, Dehradun Road", pincode: "249201", hours: "08:30 AM – 08:30 PM" },
+      { city: "Dehradun", area: "Doon Medical College Hospital Gate, Patel Nagar", pincode: "248001", hours: "08:00 AM – 09:30 PM" },
+      { city: "Dehradun", area: "Coronation Hospital, Dalanwala", pincode: "248001", hours: "08:30 AM – 08:30 PM" },
+      { city: "Dehradun", area: "Prem Nagar Main Market, Chakrata Road", pincode: "248007", hours: "09:00 AM – 08:30 PM" },
+      { city: "Haldwani", area: "Dr. Sushila Tiwari Govt Hospital, Rampur Road", pincode: "263139", hours: "08:00 AM – 09:00 PM" },
+      { city: "New Delhi", area: "Safdarjung Hospital Gate No. 2, Ring Road", pincode: "110029", hours: "24 Hours" },
+      { city: "New Delhi", area: "AIIMS New Delhi, Ansari Nagar East", pincode: "110029", hours: "08:00 AM – 10:00 PM" },
+      { city: "Noida", area: "District Hospital, Sector 39", pincode: "201303", hours: "09:00 AM – 09:00 PM" },
+      { city: "Gurugram", area: "Civil Hospital, Sector 10A", pincode: "122001", hours: "09:00 AM – 08:30 PM" },
+      { city: "Lucknow", area: "KGMU Campus, Chowk", pincode: "226003", hours: "08:00 AM – 10:00 PM" },
+      { city: "Varanasi", area: "IMS BHU Lanka Gate", pincode: "221005", hours: "08:00 AM – 09:30 PM" },
+      { city: "Jaipur", area: "SMS Hospital Campus, JLN Marg", pincode: "302004", hours: "08:00 AM – 09:30 PM" },
+      { city: "Chandigarh", area: "PGIMER Sector 12", pincode: "160012", hours: "08:00 AM – 10:00 PM" },
+      { city: "Mumbai", area: "KEM Hospital Gate, Parel", pincode: "400012", hours: "08:30 AM – 09:30 PM" },
+      { city: "Pune", area: "Sassoon General Hospital, Station Road", pincode: "411001", hours: "08:30 AM – 09:00 PM" },
+      { city: "Bengaluru", area: "Victoria Hospital Campus, KR Market", pincode: "560002", hours: "08:30 AM – 09:00 PM" },
+      { city: "Hyderabad", area: "Osmania General Hospital, Afzal Gunj", pincode: "500012", hours: "08:30 AM – 09:00 PM" },
+      { city: "Chennai", area: "Rajiv Gandhi Govt Hospital, Park Town", pincode: "600003", hours: "08:30 AM – 09:00 PM" },
+      { city: "Kolkata", area: "SSKM Hospital, AJC Bose Road", pincode: "700020", hours: "08:30 AM – 09:00 PM" },
+      { city: "Ahmedabad", area: "Civil Hospital Campus, Asarwa", pincode: "380016", hours: "08:30 AM – 09:00 PM" },
+      { city: "Patna", area: "PMCH Campus, Ashok Rajpath", pincode: "800004", hours: "08:30 AM – 09:00 PM" },
+      { city: "Bhopal", area: "Hamidia Hospital, Royal Market", pincode: "462001", hours: "08:30 AM – 09:00 PM" },
+      { city: "Indore", area: "MY Hospital Campus, CRP Line", pincode: "452001", hours: "08:30 AM – 09:00 PM" }
+    ];
+
+    const DEFAULT_PROFILES = [
+      { id: "self", name: "Self", nameHi: "स्वयं" },
+      { id: "mom", name: "Mom", nameHi: "माँ" },
+      { id: "dad", name: "Dad", nameHi: "पापा" },
+      { id: "child", name: "Child", nameHi: "बच्चा" }
+    ];
+
+    let lang = "en";
+    let activeCategory = "All";
+    let sortBy = "name";
+    let visibleCount = 20;
+    let searchTerm = "";
+    let profiles = [...DEFAULT_PROFILES];
+    let activeProfileId = "self";
+    let savedByProfile = { self: {} };
+    let reminders = {}; // key: `${profileId}_${medId}` -> { time: "08:00", daysLeft: 15, updatedAt }
+    let sosContacts = [];
+    let medId = { name: "", blood: "", allergies: "", conditions: "", iceName: "", icePhone: "" };
+    let currentRemMedId = null;
+
+    // CPR Metronome state
+    let cprTimer = null;
+    let cprCount = 0;
+    let audioCtx = null;
+
+    try {
+      lang = localStorage.getItem("medlens_lang") || "en";
+      const storedProfiles = JSON.parse(localStorage.getItem("medlens_profiles") || "null");
+      if (Array.isArray(storedProfiles) && storedProfiles.length) profiles = storedProfiles;
+      activeProfileId = localStorage.getItem("medlens_active_profile") || profiles[0].id;
+      const storedSaved = JSON.parse(localStorage.getItem("medlens_saved_profiles") || "null");
+      if (storedSaved && typeof storedSaved === "object") {
+        savedByProfile = storedSaved;
+      } else {
+        // Migrate legacy savedMap if present
+        const legacy = JSON.parse(localStorage.getItem("medlens_saved") || "{}");
+        savedByProfile = { self: legacy || {} };
+      }
+      reminders = JSON.parse(localStorage.getItem("medlens_reminders") || "{}");
+      sosContacts = JSON.parse(localStorage.getItem("medlens_sos") || "[]");
+      const storedMedId = JSON.parse(localStorage.getItem("medlens_med_id") || "null");
+      if (storedMedId) medId = { ...medId, ...storedMedId };
+    } catch (e) {}
+
+    const $ = (id) => document.getElementById(id);
+    const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+
+    function getActiveSavedMap() {
+      if (!savedByProfile[activeProfileId]) savedByProfile[activeProfileId] = {};
+      return savedByProfile[activeProfileId];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("medlens_lang", lang);
+        localStorage.setItem("medlens_profiles", JSON.stringify(profiles));
+        localStorage.setItem("medlens_active_profile", activeProfileId);
+        localStorage.setItem("medlens_saved_profiles", JSON.stringify(savedByProfile));
+        localStorage.setItem("medlens_reminders", JSON.stringify(reminders));
+        localStorage.setItem("medlens_sos", JSON.stringify(sosContacts));
+        localStorage.setItem("medlens_med_id", JSON.stringify(medId));
+      } catch (e) {}
+    }
+
+    function pctSave(m) {
+      return Math.max(0, Math.round(((m.brandPrice - m.genericPrice) / m.brandPrice) * 100));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function highlight(text, q) {
+      const safe = escapeHtml(text);
+      if (!q) return safe;
+      const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    // ---- INGREDIENT PARSING & SAFETY INTERACTION ENGINE ----
+    function extractIngredients(genericStr) {
+      return String(genericStr || "")
+        .split(/\+|\/|,/)
+        .map((part) => {
+          let s = part
+            .replace(/\(.*?\)/g, " ")
+            .replace(/\b\d+(\.\d+)?\s*(mg|mcg|g|gm|ml|iu|%|k|sr|xr|mr|cr|dt|od)\b/gi, " ")
+            .replace(/\b\d+(\.\d+)?\b/g, " ")
+            .replace(/\b(sodium|potassium|hydrochloride|hcl|maleate|succinate|fumarate|phosphate|sulfate|citrate|calcium carbonate|diethylamine|etabonate|axetil|proxetil|tromethamine|propionate|furoate|acetate|gluconate|hydrate|salt|elemental|micronized|natural|biphasic|human|isophane|solution|gel|cream|lotion|ointment|drops|syrup|spray|inhaler|rotacap|respules|powder|sachet)\b/gi, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+          if (s.includes("paracetamol") || s.includes("acetaminophen")) return "paracetamol";
+          if (s.includes("diclofenac")) return "diclofenac";
+          if (s.includes("aceclofenac")) return "aceclofenac";
+          if (s.includes("ibuprofen")) return "ibuprofen";
+          if (s.includes("nimesulide")) return "nimesulide";
+          if (s.includes("etoricoxib")) return "etoricoxib";
+          if (s.includes("naproxen")) return "naproxen";
+          if (s.includes("mefenamic")) return "mefenamic acid";
+          if (s.includes("ketorolac")) return "ketorolac";
+          if (s.includes("piroxicam")) return "piroxicam";
+          if (s.includes("aspirin")) return "aspirin";
+          if (s.includes("clopidogrel")) return "clopidogrel";
+          if (s.includes("ticagrelor")) return "ticagrelor";
+          if (s.includes("warfarin")) return "warfarin";
+          if (s.includes("apixaban")) return "apixaban";
+          if (s.includes("rivaroxaban")) return "rivaroxaban";
+          if (s.includes("acenocoumarol")) return "acenocoumarol";
+          if (s.includes("pantoprazole")) return "pantoprazole";
+          if (s.includes("omeprazole")) return "omeprazole";
+          if (s.includes("rabeprazole")) return "rabeprazole";
+          if (s.includes("esomeprazole")) return "esomeprazole";
+          if (s.includes("domperidone")) return "domperidone";
+          if (s.includes("amoxicillin")) return "amoxicillin";
+          if (s.includes("clavulanic")) return "clavulanic acid";
+          if (s.includes("azithromycin")) return "azithromycin";
+          if (s.includes("cefixime")) return "cefixime";
+          if (s.includes("ofloxacin")) return "ofloxacin";
+          if (s.includes("ciprofloxacin")) return "ciprofloxacin";
+          if (s.includes("metformin")) return "metformin";
+          if (s.includes("glimepiride")) return "glimepiride";
+          if (s.includes("vildagliptin")) return "vildagliptin";
+          if (s.includes("sitagliptin")) return "sitagliptin";
+          if (s.includes("dapagliflozin")) return "dapagliflozin";
+          if (s.includes("empagliflozin")) return "empagliflozin";
+          if (s.includes("telmisartan")) return "telmisartan";
+          if (s.includes("losartan")) return "losartan";
+          if (s.includes("olmesartan")) return "olmesartan";
+          if (s.includes("valsartan")) return "valsartan";
+          if (s.includes("ramipril")) return "ramipril";
+          if (s.includes("enalapril")) return "enalapril";
+          if (s.includes("amlodipine")) return "amlodipine";
+          if (s.includes("atorvastatin")) return "atorvastatin";
+          if (s.includes("rosuvastatin")) return "rosuvastatin";
+          if (s.includes("levocetirizine")) return "levocetirizine";
+          if (s.includes("cetirizine")) return "cetirizine";
+          if (s.includes("fexofenadine")) return "fexofenadine";
+          if (s.includes("montelukast")) return "montelukast";
+          if (s.includes("prednisolone")) return "prednisolone";
+          if (s.includes("methylprednisolone")) return "methylprednisolone";
+          if (s.includes("deflazacort")) return "deflazacort";
+          if (s.includes("betamethasone")) return "betamethasone";
+          if (s.includes("dexamethasone")) return "dexamethasone";
+          if (s.includes("clonazepam")) return "clonazepam";
+          if (s.includes("alprazolam")) return "alprazolam";
+          if (s.includes("etizolam")) return "etizolam";
+          if (s.includes("zolpidem")) return "zolpidem";
+          if (s.includes("levothyroxine")) return "levothyroxine";
+          return s;
+        })
+        .filter((s) => s.length >= 3);
+    }
+
+    function normalizedSaltKey(genericStr) {
+      return [...new Set(extractIngredients(genericStr))].sort().join(" + ");
+    }
+
+    const DRUG_CLASSES = {
+      nsaid: ["ibuprofen", "diclofenac", "aceclofenac", "nimesulide", "etoricoxib", "naproxen", "mefenamic acid", "ketorolac", "piroxicam"],
+      bloodThinner: ["aspirin", "clopidogrel", "ticagrelor", "warfarin", "apixaban", "rivaroxaban", "acenocoumarol"],
+      ppi: ["pantoprazole", "omeprazole", "rabeprazole", "esomeprazole"],
+      statin: ["atorvastatin", "rosuvastatin"],
+      steroid: ["prednisolone", "methylprednisolone", "deflazacort", "betamethasone", "dexamethasone"],
+      sedative: ["clonazepam", "alprazolam", "etizolam", "zolpidem"],
+      arbAce: ["telmisartan", "losartan", "olmesartan", "valsartan", "ramipril", "enalapril"],
+      antihistamine: ["cetirizine", "levocetirizine", "fexofenadine", "bilastine", "ebastine", "loratadine", "hydroxyzine"]
+    };
+
+    function analyzeSafety(items) {
+      const warnings = [];
+      if (items.length < 2) return warnings;
+
+      // 1) Hidden shared active ingredient detector
+      const ingMap = {};
+      items.forEach((m) => {
+        const ings = [...new Set(extractIngredients(m.generic))];
+        ings.forEach((ing) => {
+          if (!ingMap[ing]) ingMap[ing] = [];
+          ingMap[ing].push(m.brand);
+        });
+      });
+
+      Object.keys(ingMap).forEach((ing) => {
+        if (ingMap[ing].length > 1) {
+          const niceIng = ing.replace(/\b\w/g, (c) => c.toUpperCase());
+          const brands = ingMap[ing].join(" + ");
+          warnings.push({
+            level: "danger",
+            msg: lang === "hi"
+              ? `डबल-डोज़ खतरा (${niceIng}): ${brands} दोनों में यही सॉल्ट है। एक साथ न लें।`
+              : `Double-Dose Risk (${niceIng}): Both ${brands} contain ${niceIng}. Taking together can cause overdose.`
+          });
+        }
+      });
+
+      // 2) Class-level interaction & therapeutic duplication checks
+      const byClass = {};
+      Object.keys(DRUG_CLASSES).forEach((cls) => (byClass[cls] = []));
+      items.forEach((m) => {
+        // Ignore topical gels/creams for oral NSAID/steroid checks
+        const isTopical = /(gel|cream|ointment|spray|lotion|drops|shampoo|powder)/i.test(m.brand + " " + m.generic);
+        const ings = extractIngredients(m.generic);
+        Object.keys(DRUG_CLASSES).forEach((cls) => {
+          if ((cls === "nsaid" || cls === "steroid") && isTopical) return;
+          if (ings.some((i) => DRUG_CLASSES[cls].includes(i))) {
+            byClass[cls].push(m.brand);
+          }
+        });
+      });
+
+      if (byClass.nsaid.length >= 1 && byClass.bloodThinner.length >= 1) {
+        warnings.push({
+          level: "danger",
+          msg: lang === "hi"
+            ? `गंभीर इंटरैक्शन: दर्द निवारक NSAID (${byClass.nsaid.join(", ")}) और खून पतला करने वाली दवा (${byClass.bloodThinner.join(", ")}) एक साथ लेने से पेट में ब्लीडिंग का खतरा बढ़ता है।`
+            : `Major Interaction: Combining NSAID (${byClass.nsaid.join(", ")}) with blood thinner (${byClass.bloodThinner.join(", ")}) increases stomach bleeding risk.`
+        });
+      }
+      if (byClass.nsaid.length >= 2) {
+        warnings.push({
+          level: "warn",
+          msg: lang === "hi"
+            ? `दोहरे दर्द निवारक (NSAIDs): ${byClass.nsaid.join(" + ")} एक साथ लेने से पेट के अल्सर और किडनी पर असर हो सकता है।`
+            : `Duplicate NSAIDs: ${byClass.nsaid.join(" + ")} — avoid combining multiple NSAID painkillers (stomach & kidney risk).`
+        });
+      }
+      if (byClass.steroid.length >= 2) {
+        warnings.push({
+          level: "danger",
+          msg: lang === "hi"
+            ? `दोहरे स्टेरॉयड: ${byClass.steroid.join(" + ")} बिना डॉक्टर के एक साथ न लें।`
+            : `Duplicate Oral Steroids: ${byClass.steroid.join(" + ")} — verify with your doctor.`
+        });
+      }
+      if (byClass.sedative.length >= 2) {
+        warnings.push({
+          level: "danger",
+          msg: lang === "hi"
+            ? `नींद/बेचैनी की दोहरी दवा: ${byClass.sedative.join(" + ")} से अत्यधिक नींद व सांस की समस्या हो सकती है।`
+            : `Duplicate Sedatives: ${byClass.sedative.join(" + ")} — risk of excessive drowsiness and slowed breathing.`
+        });
+      }
+      if (byClass.arbAce.length >= 2) {
+        warnings.push({
+          level: "warn",
+          msg: lang === "hi"
+            ? `दोहरी BP दवा (ACE/ARB): ${byClass.arbAce.join(" + ")} साथ लेने से पोटेशियम और किडनी पर असर हो सकता है।`
+            : `Dual BP Class (ACEi/ARB): ${byClass.arbAce.join(" + ")} — generally avoided together; confirm with doctor.`
+        });
+      }
+      if (byClass.ppi.length >= 2) {
+        warnings.push({
+          level: "warn",
+          msg: lang === "hi"
+            ? `दोहरी एसिडिटी दवा (PPI): ${byClass.ppi.join(" + ")} एक ही वर्ग की दवाइयाँ हैं।`
+            : `Duplicate Acidity Meds (PPI): ${byClass.ppi.join(" + ")} belong to the same acid-reducer class.`
+        });
+      }
+      if (byClass.statin.length >= 2) {
+        warnings.push({
+          level: "warn",
+          msg: lang === "hi"
+            ? `दोहरी कोलेस्ट्रॉल दवा (Statin): ${byClass.statin.join(" + ")} एक साथ न लें।`
+            : `Duplicate Cholesterol Meds (Statins): ${byClass.statin.join(" + ")} should not be combined.`
+        });
+      }
+      return warnings;
+    }
+
+    function getSameSaltAlternatives(med) {
+      const key = normalizedSaltKey(med.generic);
+      if (!key) return [];
+      return MEDICINES
+        .filter((x) => x.id !== med.id && normalizedSaltKey(x.generic) === key)
+        .sort((a, b) => a.brandPrice - b.brandPrice);
+    }
+
+    // ---- FILTERING & RENDERING MEDICINES ----
+    function getFiltered() {
+      const q = searchTerm.trim().toLowerCase();
+      let list = MEDICINES.filter((m) => {
+        const catOk = activeCategory === "All" || m.category === activeCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        return (
+          m.brand.toLowerCase().includes(q) ||
+          m.generic.toLowerCase().includes(q) ||
+          m.category.toLowerCase().includes(q) ||
+          m.use.toLowerCase().includes(q)
+        );
+      });
+      if (sortBy === "name") list.sort((a, b) => a.brand.localeCompare(b.brand));
+      else if (sortBy === "savings") list.sort((a, b) => pctSave(b) - pctSave(a));
+      else if (sortBy === "price") list.sort((a, b) => a.genericPrice - b.genericPrice);
+      return list;
+    }
+
+    function applyTranslations() {
+      $("uiSubtitle").textContent = t("subtitle");
+      $("searchInput").placeholder = t("searchPh");
+      $("lblStatMeds").textContent = t("statMeds");
+      $("lblStatSave").textContent = t("statSave");
+      $("lblStatOffVal").textContent = t("statOffVal");
+      $("lblStatOff").textContent = t("statOff");
+      $("lblScanTitle").textContent = t("scanTitle");
+      $("lblScanSub").textContent = t("scanSub");
+      $("lblScanCta").textContent = t("scanCta");
+      $("navMeds").textContent = t("navMeds");
+      $("navFa").textContent = t("navFa");
+      $("navCalc").textContent = t("navCalc");
+      $("navMaps").textContent = t("navMaps");
+      $("navSaved").textContent = t("navSaved");
+      $("loadMoreBtn").textContent = t("loadMore");
+      const sortSel = $("sortSelect");
+      sortSel.options[0].textContent = t("sortName");
+      sortSel.options[1].textContent = t("sortSavings");
+      sortSel.options[2].textContent = t("sortPrice");
+
+      $("lblHelplines").textContent = t("helplines");
+      $("lblAmb").textContent = t("amb");
+      $("lblMat").textContent = t("mat");
+      $("lblNat").textContent = t("nat");
+      $("lblJan").textContent = t("jan");
+      $("lblMedIdTitle").textContent = t("medIdTitle");
+      $("lblSavedContacts").textContent = t("savedContacts");
+      $("addSosBtn").textContent = t("saveContact");
+
+      $("lblOrsTitle").textContent = t("orsTitle");
+      $("lblOrsDesc").textContent = t("orsDesc");
+      $("calcOrsBtn").textContent = t("calcOrs");
+      $("lblPedTitle").textContent = t("pedTitle");
+      $("lblPedDesc").textContent = t("pedDesc");
+      $("calcPedBtn").textContent = t("calcPed");
+      $("lblRedFlagTitle").textContent = t("redFlagTitle");
+      $("lblRedFlagSub").textContent = t("redFlagSub");
+      $("redFlagList").innerHTML = t("redFlags").map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+
+      $("lblMapTitle").textContent = t("mapTitle");
+      $("lblMapDesc").textContent = t("mapDesc");
+      $("searchMapBtn").textContent = t("searchMap");
+      $("lblUseGps").textContent = t("useGps");
+      $("openGmapsLink").textContent = t("openGmaps");
+      $("lblOfflineDirTitle").textContent = t("offlineDirTitle");
+      $("lblOfflineDirSub").textContent = t("offlineDirSub");
+
+      $("lblFamilyTitle").textContent = t("familyTitle");
+      $("addProfileBtn").textContent = t("addMember");
+      $("lblSavingsHeading").textContent = t("savingsHeading");
+      $("lblWaSlip").textContent = t("waSlip");
+      $("lblPrintSlip").textContent = t("printSlip");
+      $("clearSavedBtn").textContent = t("clearProfile");
+    }
+
+    function renderStats() {
+      $("statCount").textContent = MEDICINES.length;
+      const avg = Math.round(MEDICINES.reduce((acc, m) => acc + pctSave(m), 0) / (MEDICINES.length || 1));
+      $("statSavings").textContent = "~" + avg + "%";
+    }
+
+    function catLabel(c) {
+      return lang === "hi" ? (CAT_HI[c] || c) : c;
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(MEDICINES.map((m) => m.category))];
+      $("categoryChips").innerHTML = cats
+        .map((c) => `<button class="chip ${c === activeCategory ? "active" : ""}" type="button" data-cat="${escapeHtml(c)}">${escapeHtml(catLabel(c))}</button>`)
+        .join("");
+      $("categoryChips").querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          visibleCount = 20;
+          renderCategories();
+          renderMeds();
+        });
+      });
+    }
+
+    function renderMeds() {
+      const savedMap = getActiveSavedMap();
+      const filtered = getFiltered();
+      const slice = filtered.slice(0, visibleCount);
+      $("showingCount").textContent = lang === "hi"
+        ? `${filtered.length} में से ${slice.length} दिख रही हैं`
+        : `Showing ${slice.length} of ${filtered.length}`;
+      $("medGrid").innerHTML = slice.length
+        ? slice.map((m) => {
+            const isSaved = Boolean(savedMap[m.id]);
+            return `
+              <article class="med-card">
+                <div class="badges">
+                  <span class="badge badge-cat">${escapeHtml(catLabel(m.category))}</span>
+                  <span class="badge ${m.rx ? "badge-rx" : "badge-otc"}">${m.rx ? t("rx") : t("otc")}</span>
+                </div>
+                <h3 class="med-brand">${highlight(m.brand, searchTerm)}</h3>
+                <p class="med-use">${highlight(m.use, searchTerm)}</p>
+                <div class="salt-box">
+                  <small>${t("genericSalt")}</small>
+                  <div>${highlight(m.generic, searchTerm)}</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-info">
+                    <strong>₹${m.genericPrice}</strong><s>₹${m.brandPrice}</s>
+                  </div>
+                  <span class="save-pill">${t("saveAmt")} ~${pctSave(m)}%</span>
+                </div>
+                <div class="card-actions">
+                  <button class="btn" type="button" onclick="openModal(${m.id})">${t("viewDetails")}</button>
+                  <button class="btn ${isSaved ? "btn-primary" : ""}" type="button" onclick="toggleSave(${m.id})">${isSaved ? t("saved") : t("save")}</button>
+                </div>
+              </article>
+            `;
+          }).join("")
+        : `<div class="section-card"><p style="margin:0;">${t("noMatch")}</p></div>`;
+
+      $("loadMoreBtn").style.display = filtered.length > visibleCount ? "inline-flex" : "none";
+    }
+
+    function renderDropdown() {
+      const dd = $("searchDropdown");
+      const q = searchTerm.trim();
+      $("clearSearchBtn").style.display = q ? "grid" : "none";
+      if (!q) {
+        dd.classList.remove("open");
+        return;
+      }
+      const matches = getFiltered().slice(0, 8);
+      if (!matches.length) {
+        dd.innerHTML = `<div class="drop-item"><div class="drop-brand">${t("noMatch")}</div></div>`;
+      } else {
+        dd.innerHTML = matches
+          .map((m) => `
+            <div class="drop-item" onclick="selectDrop(${m.id})">
+              <div>
+                <div class="drop-brand">${highlight(m.brand, q)}</div>
+                <div class="drop-generic">${highlight(m.generic, q)}</div>
+              </div>
+              <div class="drop-price">
+                <strong>₹${m.genericPrice}</strong>
+                <s>₹${m.brandPrice}</s>
+              </div>
+            </div>
+          `)
+          .join("");
+      }
+      dd.classList.add("open");
+    }
+
+    window.selectDrop = function (id) {
+      $("searchDropdown").classList.remove("open");
+      openModal(id);
+    };
+
+    window.openModal = function (id) {
+      const m = MEDICINES.find((x) => x.id === id);
+      if (!m) return;
+      const savedMap = getActiveSavedMap();
+      const isSaved = Boolean(savedMap[m.id]);
+      const alts = getSameSaltAlternatives(m);
+      const remKey = `${activeProfileId}_${m.id}`;
+      const rem = reminders[remKey];
+
+      $("modalBadges").innerHTML = `
+        <span class="badge badge-cat">${escapeHtml(catLabel(m.category))}</span>
+        <span class="badge ${m.rx ? "badge-rx" : "badge-otc"}">${m.rx ? t("rx") : t("otc")}</span>
+        ${rem ? `<span class="badge badge-info">&#9200; ${escapeHtml(rem.time)}</span>` : ""}
+      `;
+      $("modalBrand").textContent = m.brand;
+
+      const altsHtml = alts.length
+        ? `<div style="margin:12px 0;">
+             <small style="display:block;font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:4px;">${t("sameSaltTitle")} (${alts.length})</small>
+             ${alts.slice(0, 6).map((a) => `
+               <div class="alt-item">
+                 <div>
+                   <strong style="font-size:13px;color:#fff;">${escapeHtml(a.brand)}</strong>
+                   <div style="font-size:11px;color:#94a3b8;">Branded ₹${a.brandPrice} &middot; Generic ₹${a.genericPrice}</div>
+                 </div>
+                 <button class="pill-btn" type="button" onclick="openModal(${a.id})">View</button>
+               </div>
+             `).join("")}
+           </div>`
+        : `<p style="font-size:12px;color:#94a3b8;margin:8px 0;">${t("noSameSalt")}</p>`;
+
+      $("modalBody").innerHTML = `
+        <div class="salt-box">
+          <small>${t("activeSalt")}</small>
+          <div>${escapeHtml(m.generic)}</div>
+        </div>
+        <p style="font-size:13px; color:#cbd5e1; margin:0 0 10px;"><strong>${t("commonUse")}:</strong> ${escapeHtml(m.use)}</p>
+        <div class="price-row" style="margin-bottom:10px;">
+          <div class="price-info">
+            <small style="display:block;color:#94a3b8;font-size:11px;">Jan Aushadhi vs Branded</small>
+            <strong>₹${m.genericPrice}</strong><s>₹${m.brandPrice}</s>
+          </div>
+          <span class="save-pill">${t("saveAmt")} ~${pctSave(m)}%</span>
+        </div>
+        ${altsHtml}
+        <p style="font-size:12px; color:#fde68a; background:rgba(245,158,11,0.12); padding:9px; border-radius:8px; margin:10px 0;">
+          ${t("disclaimer")}
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-primary" type="button" onclick="toggleSave(${m.id}); openModal(${m.id});">
+            ${isSaved ? t("removeFromList") : t("addToList")}
+          </button>
+          <button class="btn btn-info" type="button" onclick="openReminderModal(${m.id})">
+            &#9200; ${rem ? rem.time : t("setReminder")}
+          </button>
+        </div>
+      `;
+      $("detailModal").classList.add("open");
+    };
+
+    // ---- FAMILY PROFILES & SAVED TAB ----
+    function getActiveProfile() {
+      return profiles.find((p) => p.id === activeProfileId) || profiles[0];
+    }
+
+    function profileLabel(p) {
+      return (lang === "hi" && p.nameHi) ? p.nameHi : p.name;
+    }
+
+    function renderProfileChips() {
+      $("profileChips").innerHTML = profiles.map((p) => {
+        const cnt = Object.keys(savedByProfile[p.id] || {}).length;
+        return `<button class="chip ${p.id === activeProfileId ? "active" : ""}" type="button" onclick="switchProfile('${escapeHtml(p.id)}')">${escapeHtml(profileLabel(p))}${cnt ? ` (${cnt})` : ""}</button>`;
+      }).join("");
+    }
+
+    window.switchProfile = function (pid) {
+      activeProfileId = pid;
+      saveState();
+      renderProfileChips();
+      updateSavedBadge();
+      renderMeds();
+      renderSaved();
+    };
+
+    $("addProfileBtn").addEventListener("click", () => {
+      const name = prompt(lang === "hi" ? "परिवार के सदस्य का नाम लिखें (जैसे दादी, दादा):" : "Enter family member name (e.g. Grandma, Spouse):");
+      if (!name || !name.trim()) return;
+      const id = "p_" + Date.now();
+      profiles.push({ id, name: name.trim() });
+      savedByProfile[id] = {};
+      activeProfileId = id;
+      saveState();
+      renderProfileChips();
+      updateSavedBadge();
+      renderMeds();
+      renderSaved();
+    });
+
+    window.toggleSave = function (id) {
+      const map = getActiveSavedMap();
+      if (map[id]) delete map[id];
+      else map[id] = 1;
+      saveState();
+      updateSavedBadge();
+      renderProfileChips();
+      renderMeds();
+      renderSaved();
+    };
+
+    window.changeQty = function (id, delta) {
+      const map = getActiveSavedMap();
+      const next = (map[id] || 1) + delta;
+      if (next <= 0) delete map[id];
+      else map[id] = next;
+      saveState();
+      updateSavedBadge();
+      renderProfileChips();
+      renderSaved();
+    };
+
+    function updateSavedBadge() {
+      const count = Object.keys(getActiveSavedMap()).length;
+      const badge = $("savedBadge");
+      badge.textContent = count;
+      badge.style.display = count > 0 ? "grid" : "none";
+    }
+
+    function formatRefillText(rem) {
+      if (!rem || !rem.daysLeft || rem.daysLeft <= 0) return "";
+      const elapsed = Math.floor((Date.now() - (rem.updatedAt || Date.now())) / 86400000);
+      const left = Math.max(0, rem.daysLeft - elapsed);
+      return left <= 3 ? `⚠️ Refill soon (${left}d)` : `Refill in ${left}d`;
+    }
+
+    function renderSaved() {
+      const map = getActiveSavedMap();
+      const ids = Object.keys(map).map(Number);
+      const items = ids.map((id) => MEDICINES.find((m) => m.id === id)).filter(Boolean);
+      const alerts = analyzeSafety(items);
+
+      $("safetyAlertsWrap").innerHTML = alerts.map((a) => `
+        <div class="alert-box ${a.level === "danger" ? "alert-danger" : ""}">
+          ${escapeHtml(a.msg)}
+        </div>
+      `).join("");
+
+      if (!items.length) {
+        $("savingsTotals").innerHTML = `<p style="margin:0;color:#94a3b8;">${t("emptySaved")}</p>`;
+        $("savedList").innerHTML = "";
+        return;
+      }
+
+      let bTotal = 0;
+      let gTotal = 0;
+      items.forEach((m) => {
+        const q = map[m.id] || 1;
+        bTotal += m.brandPrice * q;
+        gTotal += m.genericPrice * q;
+      });
+      const saved = bTotal - gTotal;
+      const gPct = bTotal ? Math.round((gTotal / bTotal) * 100) : 0;
+      const profName = profileLabel(getActiveProfile());
+
+      $("savingsTotals").innerHTML = `
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">Profile: <strong style="color:#fff;">${escapeHtml(profName)}</strong></div>
+        <div>Branded Monthly: <strong>₹${bTotal}</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:#ef4444;"></div></div>
+        <div>Generic Monthly: <strong style="color:#10b981;">₹${gTotal}</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${gPct}%;background:#10b981;"></div></div>
+        <div style="margin-top:6px;font-size:15px;color:#10b981;"><strong>Est. Savings: ₹${saved}/mo (₹${saved * 12}/yr)</strong></div>
+      `;
+
+      $("savedList").innerHTML = items.map((m) => {
+        const q = map[m.id] || 1;
+        const remKey = `${activeProfileId}_${m.id}`;
+        const rem = reminders[remKey];
+        const refillStr = formatRefillText(rem);
+        return `
+          <div class="med-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <h3 class="med-brand">${escapeHtml(m.brand)}</h3>
+                <p class="med-use" style="color:#6ee7b7;margin-bottom:6px;">${escapeHtml(m.generic)}</p>
+              </div>
+              <button class="pill-btn no-print ${rem ? "active" : ""}" type="button" onclick="openReminderModal(${m.id})">
+                &#9200; ${rem ? escapeHtml(rem.time) : "Alarm"}
+              </button>
+            </div>
+            ${refillStr ? `<div style="font-size:11px;color:#fde68a;margin-bottom:6px;">${escapeHtml(refillStr)}</div>` : ""}
+            <div class="price-row">
+              <div class="price-info">
+                <strong>₹${m.genericPrice * q}</strong><s>₹${m.brandPrice * q}</s>
+              </div>
+              <div class="stepper no-print">
+                <button type="button" onclick="changeQty(${m.id}, -1)">-</button>
+                <span>${q}</span>
+                <button type="button" onclick="changeQty(${m.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---- PILL & REFILL REMINDERS (NATIVE ANDROID ALARMS) ----
+    window.openReminderModal = function (medIdVal) {
+      const m = MEDICINES.find((x) => x.id === medIdVal);
+      if (!m) return;
+      currentRemMedId = medIdVal;
+      const remKey = `${activeProfileId}_${medIdVal}`;
+      const existing = reminders[remKey];
+      $("remModalMed").textContent = `${m.brand} (${m.generic}) — ${profileLabel(getActiveProfile())}`;
+      $("remTimeInput").value = existing ? existing.time : "08:00";
+      $("remDaysInput").value = existing && existing.daysLeft ? existing.daysLeft : "";
+      $("deleteRemBtn").style.display = existing ? "inline-flex" : "none";
+      $("reminderModal").classList.add("open");
+    };
+
+    document.querySelectorAll(".rem-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("remTimeInput").value = btn.dataset.time;
+      });
+    });
+
+    $("saveRemBtn").addEventListener("click", () => {
+      if (!currentRemMedId) return;
+      const m = MEDICINES.find((x) => x.id === currentRemMedId);
+      if (!m) return;
+      const timeVal = $("remTimeInput").value || "08:00";
+      const [hh, mm] = timeVal.split(":").map((n) => parseInt(n, 10) || 0);
+      const daysLeft = parseInt($("remDaysInput").value, 10) || 0;
+      const remKey = `${activeProfileId}_${m.id}`;
+
+      reminders[remKey] = { time: timeVal, daysLeft, updatedAt: Date.now() };
+      // Also ensure medicine is in current profile's saved list
+      const map = getActiveSavedMap();
+      if (!map[m.id]) map[m.id] = 1;
+      saveState();
+
+      const profName = profileLabel(getActiveProfile());
+      const title = `MedLens (${profName}): ${m.brand}`;
+      const body = `Time for ${m.generic}` + (daysLeft > 0 ? ` • Stock: ${daysLeft} days` : "");
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.scheduleReminder === "function") {
+        window.MedLensAndroid.scheduleReminder(remKey, title, body, hh, mm);
+      }
+
+      $("reminderModal").classList.remove("open");
+      updateSavedBadge();
+      renderProfileChips();
+      renderMeds();
+      renderSaved();
+    });
+
+    $("deleteRemBtn").addEventListener("click", () => {
+      if (!currentRemMedId) return;
+      const remKey = `${activeProfileId}_${currentRemMedId}`;
+      delete reminders[remKey];
+      saveState();
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.cancelReminder === "function") {
+        window.MedLensAndroid.cancelReminder(remKey);
+      }
+      $("reminderModal").classList.remove("open");
+      renderSaved();
+    });
+
+    // ---- WHATSAPP PHARMACY SLIP ----
+    $("whatsappSlipBtn").addEventListener("click", () => {
+      const map = getActiveSavedMap();
+      const ids = Object.keys(map).map(Number);
+      const items = ids.map((id) => MEDICINES.find((m) => m.id === id)).filter(Boolean);
+      if (!items.length) return;
+      const profName = profileLabel(getActiveProfile());
+      let bTotal = 0, gTotal = 0;
+      const lines = [
+        `*MedLens Jan Aushadhi Generic Slip*`,
+        `Profile: ${profName}`,
+        `----------------------------`
+      ];
+      items.forEach((m, i) => {
+        const q = map[m.id] || 1;
+        bTotal += m.brandPrice * q;
+        gTotal += m.genericPrice * q;
+        lines.push(`${i + 1}. *${m.generic}* (Qty: ${q})`);
+        lines.push(`   Ref: ${m.brand} | Est. ₹${m.genericPrice * q} vs ₹${m.brandPrice * q}`);
+      });
+      lines.push(`----------------------------`);
+      lines.push(`Est. Generic Total: *₹${gTotal}* (Branded: ₹${bTotal})`);
+      lines.push(`Est. Monthly Savings: *₹${bTotal - gTotal}*`);
+      lines.push(`_Confirm dosage with doctor/pharmacist._`);
+      const text = lines.join("\n");
+
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.shareText === "function") {
+        window.MedLensAndroid.shareText(text, true);
+      } else if (navigator.share) {
+        navigator.share({ title: "MedLens Slip", text }).catch(() => {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      }
+    });
+
+    // ---- CAMERA / GALLERY OCR STRIP SCANNER ----
+    function openScanModal() {
+      $("scanStatus").style.display = "none";
+      $("scanResults").innerHTML = "";
+      $("scanModal").classList.add("open");
+    }
+
+    function triggerScan(fromGallery) {
+      const st = $("scanStatus");
+      st.style.display = "block";
+      st.innerHTML = `<small>Status</small><div>${fromGallery ? "Opening gallery..." : "Opening camera..."}</div>`;
+      $("scanResults").innerHTML = "";
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.startStripScan === "function") {
+        window.MedLensAndroid.startStripScan(Boolean(fromGallery));
+      } else {
+        st.innerHTML = `<small>Info</small><div>Camera OCR runs natively inside the MedLens Android APK.</div>`;
+      }
+    }
+
+    function matchOcrToMedicines(fullText, lines) {
+      const cleanTokens = String(fullText || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !/^(tab|tabs|tablet|tablets|cap|caps|capsule|capsules|ip|bp|usp|mg|mcg|ml|strip|pack|mrp|mfg|exp|batch|ltd|pvt|india|pharma|laboratories|store|keep|out|reach|children|dose|daily|oral|use|only|rx|schedule|warning|composition|each|film|coated|contains|colour|approved|dosage|directed|physician)$/.test(w));
+
+      const uniqueTokens = [...new Set(cleanTokens)];
+      const scored = [];
+
+      MEDICINES.forEach((m) => {
+        const b = m.brand.toLowerCase();
+        const g = m.generic.toLowerCase();
+        let score = 0;
+
+        // Exact brand or first word of brand found in fullText
+        if (fullText.toLowerCase().includes(b)) score += 100;
+        const bFirst = b.split(/[\s-]/)[0];
+        if (bFirst.length >= 4 && uniqueTokens.some((tok) => tok === bFirst || tok.includes(bFirst) || (tok.length >= 4 && bFirst.includes(tok)))) {
+          score += 65;
+        }
+        // Check active ingredients
+        const ings = extractIngredients(m.generic);
+        let ingHits = 0;
+        ings.forEach((ing) => {
+          const base = ing.split(" ")[0];
+          if (base.length >= 4 && uniqueTokens.some((tok) => tok.includes(base.slice(0, 6)) || base.includes(tok))) {
+            ingHits++;
+          }
+        });
+        if (ingHits > 0) score += ingHits * 40;
+
+        // Dosage number bonus (e.g. 650, 500, 40, 625)
+        const nums = (m.brand + " " + m.generic).match(/\b(650|625|500|400|300|250|200|150|100|75|50|40|25|20|10)\b/g) || [];
+        nums.forEach((num) => {
+          if (fullText.includes(num)) score += 10;
+        });
+
+        if (score >= 40) scored.push({ med: m, score });
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      return { matches: scored.slice(0, 6).map((x) => x.med), tokens: uniqueTokens.slice(0, 12) };
+    }
+
+    window.__onNativeOcrResult = function (payloadStr) {
+      try {
+        const data = JSON.parse(payloadStr);
+        const fullText = data.fullText || "";
+        const lines = data.lines || [];
+        const st = $("scanStatus");
+        st.style.display = "block";
+
+        if (!fullText.trim()) {
+          st.innerHTML = `<small>No Text Detected</small><div>Try holding the camera steady in good light and capture the medicine name clearly.</div>`;
+          return;
+        }
+
+        const { matches, tokens } = matchOcrToMedicines(fullText, lines);
+        st.innerHTML = `<small>Detected Text</small><div style="font-size:12px;color:#cbd5e1;max-height:70px;overflow-y:auto;">${escapeHtml(lines.slice(0, 8).join(" • "))}</div>`;
+
+        let html = "";
+        if (matches.length) {
+          html += `<small style="display:block;font-size:11px;color:#6ee7b7;text-transform:uppercase;margin:8px 0 4px;">Matched Medicines (${matches.length})</small>`;
+          html += matches.map((m) => `
+            <div class="alt-item" onclick="$('scanModal').classList.remove('open'); openModal(${m.id});" style="cursor:pointer;">
+              <div>
+                <strong style="font-size:14px;color:#fff;">${escapeHtml(m.brand)}</strong>
+                <div style="font-size:12px;color:#10b981;">${escapeHtml(m.generic)}</div>
+                <div style="font-size:11px;color:#94a3b8;">Generic ₹${m.genericPrice} vs Branded ₹${m.brandPrice}</div>
+              </div>
+              <span class="save-pill">-${pctSave(m)}%</span>
+            </div>
+          `).join("");
+        } else {
+          html += `<p style="font-size:12px;color:#fde68a;margin:8px 0;">No exact match in the 500-medicine catalog. Tap any detected word below to search:</p>`;
+        }
+
+        if (tokens.length) {
+          html += `<small style="display:block;font-size:11px;color:#94a3b8;text-transform:uppercase;margin:10px 0 4px;">Tap Detected Word to Search</small><div class="token-wrap">`;
+          html += tokens.map((tok) => `<button class="chip" type="button" onclick="searchFromToken('${escapeHtml(tok)}')">${escapeHtml(tok)}</button>`).join("");
+          html += `</div>`;
+        }
+        $("scanResults").innerHTML = html;
+      } catch (e) {
+        window.__onNativeOcrError("Failed to process OCR result.");
+      }
+    };
+
+    window.__onNativeOcrError = function (msg) {
+      const st = $("scanStatus");
+      st.style.display = "block";
+      st.innerHTML = `<small style="color:#fca5a5;">Scan Info</small><div style="color:#fecaca;">${escapeHtml(msg)}</div>`;
+    };
+
+    window.__onNativeOcrCancel = function () {
+      $("scanStatus").style.display = "none";
+    };
+
+    window.searchFromToken = function (tok) {
+      $("scanModal").classList.remove("open");
+      $("searchInput").value = tok;
+      searchTerm = tok;
+      activeCategory = "All";
+      renderCategories();
+      renderMeds();
+      document.querySelector('.nav-btn[data-tab="meds"]').click();
+    };
+
+    // ---- FIRST-AID + 110 BPM CPR METRONOME ----
+    function playBeatSound(isBreathCue) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = isBreathCue ? 520 : 880;
+        gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    window.toggleCprMetronome = function () {
+      const btn = $("cprToggleBtn");
+      const pulse = $("cprPulse");
+      const label = $("cprStatusText");
+      if (cprTimer) {
+        clearInterval(cprTimer);
+        cprTimer = null;
+        cprCount = 0;
+        if (btn) btn.textContent = t("cprStart");
+        if (pulse) { pulse.textContent = "110"; pulse.classList.remove("beat"); }
+        if (label) label.textContent = t("cprPush");
+        return;
+      }
+      cprCount = 0;
+      if (btn) btn.textContent = t("cprStop");
+      const tick = () => {
+        cprCount++;
+        const cycle = ((cprCount - 1) % 32) + 1;
+        const isBreath = cycle > 30;
+        playBeatSound(isBreath);
+        if (pulse) {
+          pulse.textContent = isBreath ? "B" : String(cycle);
+          pulse.classList.add("beat");
+          setTimeout(() => pulse.classList.remove("beat"), 140);
+        }
+        if (label) {
+          label.textContent = isBreath ? t("cprBreathe") : `${t("cprPush")} (${cycle}/30)`;
+        }
+      };
+      tick();
+      cprTimer = setInterval(tick, 545); // 110 BPM
+    };
+
+    function renderFirstAid() {
+      $("firstAidList").innerHTML = FIRST_AID.map((f, idx) => {
+        const title = lang === "hi" ? f.titleHi : f.title;
+        const steps = lang === "hi" ? f.stepsHi : f.steps;
+        const cprWidget = f.id === "cpr"
+          ? `<div class="cpr-box">
+               <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                 <div id="cprPulse" class="cpr-pulse">110</div>
+                 <div>
+                   <strong style="display:block;font-size:13px;color:#fff;">CPR Metronome (110 BPM)</strong>
+                   <span id="cprStatusText" style="font-size:11px;color:#fca5a5;">${t("cprPush")}</span>
+                 </div>
+               </div>
+               <button id="cprToggleBtn" class="btn btn-danger btn-sm" type="button" onclick="toggleCprMetronome()">${cprTimer ? t("cprStop") : t("cprStart")}</button>
+             </div>`
+          : "";
+        return `
+          <div class="section-card">
+            <div class="fa-head">
+              <div class="fa-title-wrap">
+                <div class="fa-svg">${f.svg}</div>
+                <h3 style="margin:0;">${escapeHtml(title)}</h3>
+              </div>
+              <button class="pill-btn" type="button" onclick="speakCard(${idx})">&#128266; ${t("listen")}</button>
+            </div>
+            <ol class="fa-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+            ${cprWidget}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.speakCard = function (idx) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const f = FIRST_AID[idx];
+        const title = lang === "hi" ? f.titleHi : f.title;
+        const steps = lang === "hi" ? f.stepsHi : f.steps;
+        const u = new SpeechSynthesisUtterance(title + ". " + steps.join(" "));
+        u.lang = lang === "hi" ? "hi-IN" : "en-IN";
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    };
+
+    // ---- EMERGENCY MEDICAL ID ----
+    function renderMedId() {
+      const hasData = medId.name || medId.blood || medId.allergies || medId.conditions || medId.icePhone;
+      if (!hasData) {
+        $("medIdDisplay").innerHTML = `<p style="font-size:12px;margin:0;">${lang === "hi" ? "ब्लड ग्रुप, एलर्जी और आपातकालीन संपर्क जोड़ने के लिए Edit दबाएं।" : "Tap Edit to save blood group, drug allergies, conditions & ICE contact offline."}</p>`;
+        return;
+      }
+      $("medIdDisplay").innerHTML = `
+        <div class="med-id-grid">
+          <div class="med-id-cell"><small>Name</small><strong>${escapeHtml(medId.name || "—")}</strong></div>
+          <div class="med-id-cell"><small>Blood Group</small><strong style="color:#fca5a5;">${escapeHtml(medId.blood || "—")}</strong></div>
+          <div class="med-id-cell"><small>Allergies</small><strong>${escapeHtml(medId.allergies || "None listed")}</strong></div>
+          <div class="med-id-cell"><small>Conditions</small><strong>${escapeHtml(medId.conditions || "None listed")}</strong></div>
+        </div>
+        ${medId.icePhone ? `<a class="btn btn-danger btn-full" href="tel:${escapeHtml(medId.icePhone)}">&#128222; ICE: ${escapeHtml(medId.iceName || "Emergency")} (${escapeHtml(medId.icePhone)})</a>` : ""}
+      `;
+    }
+
+    $("toggleMedIdEditBtn").addEventListener("click", () => {
+      const form = $("medIdForm");
+      const open = form.style.display === "none";
+      form.style.display = open ? "block" : "none";
+      if (open) {
+        $("idName").value = medId.name || "";
+        $("idBlood").value = medId.blood || "";
+        $("idAllergies").value = medId.allergies || "";
+        $("idConditions").value = medId.conditions || "";
+        $("idIceName").value = medId.iceName || "";
+        $("idIcePhone").value = medId.icePhone || "";
+      }
+    });
+
+    $("saveMedIdBtn").addEventListener("click", () => {
+      medId = {
+        name: $("idName").value.trim(),
+        blood: $("idBlood").value,
+        allergies: $("idAllergies").value.trim(),
+        conditions: $("idConditions").value.trim(),
+        iceName: $("idIceName").value.trim(),
+        icePhone: $("idIcePhone").value.trim()
+      };
+      saveState();
+      $("medIdForm").style.display = "none";
+      renderMedId();
+    });
+
+    function renderSosContacts() {
+      if (!sosContacts.length) {
+        $("sosContactsList").innerHTML = `<p style="font-size:12px;">No custom contacts saved yet.</p>`;
+        return;
+      }
+      $("sosContactsList").innerHTML = sosContacts.map((c, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b;gap:8px;">
+          <a href="tel:${escapeHtml(c.phone)}" style="color:#6ee7b7;text-decoration:none;font-weight:700;font-size:14px;">${escapeHtml(c.name)} — ${escapeHtml(c.phone)}</a>
+          <button class="pill-btn" type="button" onclick="removeSos(${i})">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeSos = function (i) {
+      sosContacts.splice(i, 1);
+      saveState();
+      renderSosContacts();
+    };
+
+    // ---- OFFLINE KENDRA DIRECTORY + MAPS ----
+    function setMapQuery(loc) {
+      const q = encodeURIComponent("Jan Aushadhi Kendra near " + loc);
+      $("mapQuery").value = loc;
+      $("gmapFrame").src = `https://maps.google.com/maps?q=${q}&output=embed`;
+      $("openGmapsLink").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+      $("offlineKendraSearch").value = loc;
+      renderOfflineKendras();
+    }
+
+    function renderOfflineKendras() {
+      const q = ($("offlineKendraSearch").value || "").trim().toLowerCase();
+      const filtered = OFFLINE_KENDRAS.filter((k) =>
+        !q || k.city.toLowerCase().includes(q) || k.area.toLowerCase().includes(q) || k.pincode.includes(q)
+      );
+      if (!filtered.length) {
+        $("offlineKendraList").innerHTML = `<p style="font-size:12px;margin:6px 0 0;">No offline entry for "${escapeHtml(q)}". Use Search Map above when online or call PMBJP Helpline 1800-180-8080.</p>`;
+        return;
+      }
+      $("offlineKendraList").innerHTML = filtered.slice(0, 12).map((k) => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Jan Aushadhi Kendra " + k.area + " " + k.city + " " + k.pincode)}`;
+        return `
+          <div class="kendra-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <strong>PMBJP Kendra — ${escapeHtml(k.city)} (${escapeHtml(k.pincode)})</strong>
+                <span>${escapeHtml(k.area)}</span>
+                <span style="color:#6ee7b7;">&#128337; ${escapeHtml(k.hours)}</span>
+              </div>
+              <a class="pill-btn" target="_blank" rel="noopener" href="${mapUrl}">Map</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---- EVENT LISTENERS ----
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+        $("searchDropdown").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      visibleCount = 20;
+      renderDropdown();
+      renderMeds();
+    });
+
+    $("clearSearchBtn").addEventListener("click", () => {
+      searchTerm = "";
+      $("searchInput").value = "";
+      renderDropdown();
+      renderMeds();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) $("searchDropdown").classList.remove("open");
+    });
+
+    $("sortSelect").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderMeds();
+    });
+
+    $("loadMoreBtn").addEventListener("click", () => {
+      visibleCount += 20;
+      renderMeds();
+    });
+
+    $("scanBtn").addEventListener("click", openScanModal);
+    $("bannerScanBtn").addEventListener("click", openScanModal);
+    $("scanCameraBtn").addEventListener("click", () => triggerScan(false));
+    $("scanGalleryBtn").addEventListener("click", () => triggerScan(true));
+
+    [["detailModal", "modalClose"], ["scanModal", "scanModalClose"], ["reminderModal", "remModalClose"]].forEach(([mId, cId]) => {
+      $(cId).addEventListener("click", () => $(mId).classList.remove("open"));
+      $(mId).addEventListener("click", (e) => {
+        if (e.target === $(mId)) $(mId).classList.remove("open");
+      });
+    });
+
+    $("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "hi" : "en";
+      saveState();
+      applyTranslations();
+      renderCategories();
+      renderMeds();
+      renderFirstAid();
+      renderMedId();
+      renderProfileChips();
+      renderSaved();
+    });
+
+    $("micBtn").addEventListener("click", () => {
+      try {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+        const rec = new SR();
+        rec.lang = lang === "hi" ? "hi-IN" : "en-IN";
+        $("micBtn").classList.add("listening");
+        rec.onresult = (e) => {
+          const text = e.results[0][0].transcript;
+          $("searchInput").value = text;
+          searchTerm = text;
+          renderDropdown();
+          renderMeds();
+        };
+        rec.onend = () => $("micBtn").classList.remove("listening");
+        rec.onerror = () => $("micBtn").classList.remove("listening");
+        rec.start();
+      } catch (e) {}
+    });
+
+    $("addSosBtn").addEventListener("click", () => {
+      const name = $("sosName").value.trim();
+      const phone = $("sosPhone").value.trim();
+      if (!name || !phone) return;
+      sosContacts.push({ name, phone });
+      $("sosName").value = "";
+      $("sosPhone").value = "";
+      saveState();
+      renderSosContacts();
+    });
+
+    $("calcOrsBtn").addEventListener("click", () => {
+      const w = parseFloat($("orsWeight").value);
+      if (!w || w <= 0) return;
+      const totalMl = Math.round(w * 75);
+      const perHr = Math.round(totalMl / 4);
+      const pkts = Math.max(1, Math.ceil(totalMl / 1000));
+      const res = $("orsResult");
+      res.style.display = "block";
+      res.innerHTML = lang === "hi"
+        ? `<small>4 घंटे की WHO प्लान B ORS मात्रा</small><div>4 घंटे में ${totalMl} mL (~${perHr} mL/घंटा) &middot; लगभग ${pkts} (1 लीटर) ORS पैकेट</div>`
+        : `<small>Estimated 4-Hour WHO Plan B Dose</small><div>${totalMl} mL over 4 hours (~${perHr} mL/hour) &middot; ~${pkts} standard 1L packet(s)</div>`;
+    });
+
+    $("calcPedBtn").addEventListener("click", () => {
+      const w = parseFloat($("pedWeight").value);
+      const drug = $("pedDrug").value;
+      if (!w || w <= 0) return;
+      let minMg, maxMg, mgPerMl, interval, maxDailyMg, note;
+      if (drug === "ibu100") {
+        minMg = Math.min(400, Math.round(w * 5));
+        maxMg = Math.min(400, Math.round(w * 10));
+        mgPerMl = 20; // 100mg/5mL
+        interval = lang === "hi" ? "हर 6–8 घंटे में (अधिकतम 3–4 बार/दिन)" : "Every 6–8 hours (max 3–4 doses/day)";
+        maxDailyMg = Math.min(1200, Math.round(w * 40));
+        note = lang === "hi"
+          ? "सावधानी: 6 महीने से छोटे बच्चों, डेंगू के संदेह या डिहाइड्रेशन में इबुप्रोफेन न दें।"
+          : "Caution: Avoid Ibuprofen in infants under 6 months, suspected dengue, or dehydration.";
+      } else {
+        minMg = Math.min(1000, Math.round(w * 10));
+        maxMg = Math.min(1000, Math.round(w * 15));
+        mgPerMl = drug === "pcm125" ? 25 : (drug === "pcm250" ? 50 : 100);
+        interval = lang === "hi" ? "हर 6 घंटे में (अधिकतम 4 खुराक/24 घंटे)" : "Every 6 hours (max 4 doses in 24 hours)";
+        maxDailyMg = Math.min(4000, Math.round(w * 60));
+        note = lang === "hi"
+          ? "हमेशा बोतल पर लिखी शक्ति (mg/mL) जांचें और बाल रोग विशेषज्ञ से पुष्टि करें।"
+          : "Always check the exact strength printed on the bottle and confirm with a pediatrician.";
+      }
+      const minMl = (minMg / mgPerMl).toFixed(1);
+      const maxMl = (maxMg / mgPerMl).toFixed(1);
+      const res = $("pedResult");
+      res.style.display = "block";
+      res.innerHTML = `
+        <small>${lang === "hi" ? "अनुमानित एकल खुराक" : "Estimated Single Dose"} (${w} kg)</small>
+        <div style="color:#10b981;font-size:15px;">${minMl} – ${maxMl} mL (${minMg}–${maxMg} mg)</div>
+        <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">${interval} &middot; Max 24h: ${maxDailyMg} mg</div>
+        <div style="font-size:11px;color:#fde68a;margin-top:4px;">${note}</div>
+      `;
+    });
+
+    $("searchMapBtn").addEventListener("click", () => {
+      const v = $("mapQuery").value.trim() || "Haridwar";
+      setMapQuery(v);
+    });
+
+    $("offlineKendraSearch").addEventListener("input", renderOfflineKendras);
+
+    document.querySelectorAll(".map-chip").forEach((c) => {
+      c.addEventListener("click", () => setMapQuery(c.dataset.loc));
+    });
+
+    $("gpsMapBtn").addEventListener("click", () => {
+      try {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition((pos) => {
+          setMapQuery(`${pos.coords.latitude.toFixed(4)},${pos.coords.longitude.toFixed(4)}`);
+        });
+      } catch (e) {}
+    });
+
+    $("printSlipBtn").addEventListener("click", () => {
+      try { window.print(); } catch (e) {}
+    });
+
+    $("clearSavedBtn").addEventListener("click", () => {
+      savedByProfile[activeProfileId] = {};
+      saveState();
+      updateSavedBadge();
+      renderProfileChips();
+      renderMeds();
+      renderSaved();
+    });
+
+    // Initial render
+    applyTranslations();
+    renderStats();
+    renderCategories();
+    renderMeds();
+    renderFirstAid();
+    renderMedId();
+    renderSosContacts();
+    renderOfflineKendras();
+    renderProfileChips();
+    updateSavedBadge();
+    renderSaved();
+  </script>
+</body>
+</html>

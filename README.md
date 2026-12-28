@@ -4,7 +4,7 @@ Offline-first Android generic medicine finder, Jan Aushadhi cost-savings calcula
 
 ## Download Android APK
 
-**[Download MedLens v2.0 APK](https://github.com/Srijan-Pandey290512/medlens/releases/latest/download/MedLens-v2.0.apk)** (Android 7.0+, ~1.4 MB)
+**[Download MedLens v2.0 APK](https://github.com/Srijan-Pandey290512/medlens/raw/main/releases/MedLens-v2.0.apk)** (Android 7.0+, ~1.4 MB)
 
 > On your Android phone, tap the link above to download `MedLens-v2.0.apk`, open it from your Downloads folder, and allow **Install unknown apps** if prompted.
 

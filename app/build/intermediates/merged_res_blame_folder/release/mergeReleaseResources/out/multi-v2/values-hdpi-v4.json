@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.medlens.app-mergeReleaseResources-23:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "/home/antigravity/.gradle/caches/8.8/transforms/18d6180eacfa3412b41391748508dcb6/transformed/appcompat-1.6.1/res/values-hdpi-v4/values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

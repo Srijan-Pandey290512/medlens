@@ -635,6 +635,201 @@
 
     .token-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
+    .subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--accent);
+      color: #020617;
+    }
+
+    .exp-dash {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exp-tile {
+      background: var(--surface);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .exp-tile strong { display: block; font-size: 18px; }
+    .exp-tile span { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .exp-tile.danger { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.1); }
+    .exp-tile.danger strong { color: #fca5a5; }
+    .exp-tile.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); }
+    .exp-tile.warn strong { color: #fde68a; }
+    .exp-tile.safe { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+    .exp-tile.safe strong { color: #6ee7b7; }
+
+    .exp-banner {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-expired { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.55); color: #fecaca; }
+    .exp-soon { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a; }
+    .exp-check { background: rgba(234, 179, 8, 0.14); border: 1px solid rgba(234, 179, 8, 0.4); color: #fef08a; }
+    .exp-safe { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .exp-none { background: #020617; border: 1px solid #334155; color: #94a3b8; }
+
+    .rec-head {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .rec-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #020617;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .rec-thumb-placeholder {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: #020617;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .rec-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .meta-pill {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 999px;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .exp-priority-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .exp-priority-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .slot-pill {
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .slot-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #020617;
+    }
+
+    .photo-preview-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .photo-preview-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .photo-full-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid var(--border);
+    }
+
+    .nav-badge.urgent {
+      background: var(--danger);
+      color: #fff;
+    }
+
     @media print {
       .app-header, .bottom-nav, .no-print { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
@@ -675,6 +870,8 @@
   <main>
     <!-- MEDICINES TAB -->
     <section id="tab-meds" class="tab-panel active">
+      <div id="homeExpiryBanner"></div>
+
       <div class="stats-row">
         <div class="stat-card">
           <strong id="statCount">500</strong>
@@ -692,10 +889,10 @@
 
       <div class="scan-banner">
         <div class="scan-banner-text">
-          <strong id="lblScanTitle">Scan Medicine Strip (OCR)</strong>
-          <span id="lblScanSub">Snap a strip or prescription to find its generic salt</span>
+          <strong id="lblScanTitle">Snap Photo &amp; Record Expiry</strong>
+          <span id="lblScanSub">Click strip photo to auto-record medicine, expiry date, dose time &amp; prescription</span>
         </div>
-        <button id="bannerScanBtn" class="btn btn-primary btn-sm" type="button">&#128247; <span id="lblScanCta">Scan</span></button>
+        <button id="bannerScanBtn" class="btn btn-primary btn-sm" type="button">&#128247; <span id="lblScanCta">Snap</span></button>
       </div>
 
       <div id="categoryChips" class="chips-scroll"></div>
@@ -830,7 +1027,7 @@
       </div>
     </section>
 
-    <!-- SAVED + FAMILY PROFILES + REMINDERS TAB -->
+    <!-- CABINET (EXPIRY + PRESCRIPTIONS) & SAVED SAVINGS TAB -->
     <section id="tab-saved" class="tab-panel">
       <div class="section-card no-print" style="padding:11px 13px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -840,19 +1037,40 @@
         <div id="profileChips" class="chips-scroll" style="margin-bottom:0;"></div>
       </div>
 
-      <div id="safetyAlertsWrap"></div>
-
-      <div class="section-card" id="savingsSummaryCard">
-        <h2 id="lblSavingsHeading">Monthly Family Savings</h2>
-        <div id="savingsTotals" style="font-size:13px;"></div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;" class="no-print">
-          <button id="whatsappSlipBtn" class="btn btn-wa" type="button">&#128242; <span id="lblWaSlip">WhatsApp Slip</span></button>
-          <button id="printSlipBtn" class="btn btn-primary" type="button">&#128424; <span id="lblPrintSlip">Print Slip</span></button>
-        </div>
-        <button id="clearSavedBtn" class="btn btn-danger btn-full no-print" type="button">Clear Current Profile</button>
+      <div class="subtabs no-print">
+        <button id="subtabCabinetBtn" class="subtab-btn active" type="button">&#128230; <span id="lblSubCabinet">My Cabinet &amp; Expiry</span></button>
+        <button id="subtabSavingsBtn" class="subtab-btn" type="button">&#128176; <span id="lblSubSavings">Savings &amp; Slip</span></button>
       </div>
 
-      <div id="savedList" class="med-grid"></div>
+      <!-- MY CABINET & EXPIRY VIEW -->
+      <div id="subpanel-cabinet">
+        <div id="expiryDashWrap" class="exp-dash"></div>
+
+        <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;" class="no-print">
+          <button id="cabinetSnapBtn" class="btn btn-primary" type="button">&#128247; <span id="lblCabSnap">Click Photo &amp; Record Medicine</span></button>
+          <button id="cabinetManualBtn" class="btn" type="button">+ Manual</button>
+        </div>
+
+        <div id="cabinetFilterChips" class="chips-scroll no-print"></div>
+        <div id="cabinetList" class="med-grid"></div>
+      </div>
+
+      <!-- SAVINGS & SLIP VIEW -->
+      <div id="subpanel-savings" style="display:none;">
+        <div id="safetyAlertsWrap"></div>
+
+        <div class="section-card" id="savingsSummaryCard">
+          <h2 id="lblSavingsHeading">Monthly Family Savings</h2>
+          <div id="savingsTotals" style="font-size:13px;"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;" class="no-print">
+            <button id="whatsappSlipBtn" class="btn btn-wa" type="button">&#128242; <span id="lblWaSlip">WhatsApp Slip</span></button>
+            <button id="printSlipBtn" class="btn btn-primary" type="button">&#128424; <span id="lblPrintSlip">Print Slip</span></button>
+          </div>
+          <button id="clearSavedBtn" class="btn btn-danger btn-full no-print" type="button">Clear Current Profile</button>
+        </div>
+
+        <div id="savedList" class="med-grid"></div>
+      </div>
     </section>
   </main>
 
@@ -874,8 +1092,8 @@
       <span id="navMaps">Kendras</span>
     </button>
     <button class="nav-btn" data-tab="saved" type="button">
-      <span class="ico">&#128278;</span>
-      <span id="navSaved">Saved</span>
+      <span class="ico">&#128230;</span>
+      <span id="navSaved">Cabinet</span>
       <span id="savedBadge" class="nav-badge" style="display:none;">0</span>
     </button>
   </nav>
@@ -899,17 +1117,112 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <h2 id="lblScanModalTitle" style="margin:0; font-size:18px;">Scan Medicine Strip</h2>
-          <p id="lblScanModalSub" style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Take a clear close-up photo of the medicine strip or printed prescription.</p>
+          <h2 id="lblScanModalTitle" style="margin:0; font-size:18px;">Click Photo &amp; Scan Medicine</h2>
+          <p id="lblScanModalSub" style="margin:4px 0 0; font-size:12px; color:#94a3b8;">Auto-reads medicine name &amp; expiry date, saves the strip photo, and lets you attach the prescription.</p>
         </div>
         <button id="scanModalClose" class="modal-close" type="button">&times;</button>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
-        <button id="scanCameraBtn" class="btn btn-primary" type="button">&#128247; Camera</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <button id="scanCameraBtn" class="btn btn-primary" type="button">&#128247; Click Photo</button>
         <button id="scanGalleryBtn" class="btn" type="button">&#128444; Gallery</button>
       </div>
       <div id="scanStatus" class="salt-box" style="display:none;"></div>
       <div id="scanResults"></div>
+    </div>
+  </div>
+
+  <!-- RECORD MEDICINE, EXPIRY, SCHEDULE & PRESCRIPTION MODAL -->
+  <div id="recordModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="recModalHeading" style="margin:0; font-size:18px;">Record Medicine &amp; Expiry</h2>
+          <p id="recModalSub" style="margin:3px 0 0; font-size:12px; color:#6ee7b7;"></p>
+        </div>
+        <button id="recordModalClose" class="modal-close" type="button">&times;</button>
+      </div>
+
+      <!-- PRIORITY #1: EXPIRY DATE -->
+      <div class="exp-priority-box">
+        <label id="lblRecExpiry">&#9888;&#65039; Expiry Date (Most Important)</label>
+        <input id="recExpiryInput" class="input-field" type="date" style="margin-bottom:6px; border-color:rgba(245,158,11,0.6);" />
+        <div id="recExpiryLivePreview" style="font-size:12px; color:#fde68a;">Select or verify the expiry date printed on the strip (auto-schedules 30d, 7d &amp; expiry-day alerts).</div>
+      </div>
+
+      <!-- STRIP PHOTO PREVIEW -->
+      <div id="recStripPreviewWrap" class="photo-preview-row" style="display:none;">
+        <img id="recStripImg" alt="Medicine strip" onclick="openPhotoViewer(this.src, 'Medicine Strip Photo')" />
+        <div style="flex:1; min-width:0;">
+          <strong style="display:block;font-size:12px;color:#fff;" id="lblStripAttached">Medicine Photo Recorded</strong>
+          <span style="font-size:11px;color:#94a3b8;">Tap image to zoom</span>
+        </div>
+        <button id="recRetakeStripBtn" class="pill-btn" type="button">&#128247; Retake</button>
+      </div>
+
+      <!-- MEDICINE NAME & GENERIC -->
+      <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:3px;" id="lblRecName">Medicine Name (Brand)</label>
+      <input id="recNameInput" class="input-field" type="text" placeholder="e.g. Dolo 650, Pan-D, Telma 40" />
+
+      <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:3px;" id="lblRecGeneric">Generic Salt / Composition</label>
+      <input id="recGenericInput" class="input-field" type="text" placeholder="e.g. Paracetamol 650mg" />
+
+      <!-- PURCHASE DATE -->
+      <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:3px;" id="lblRecBought">Bought On (Purchase Date)</label>
+      <input id="recBoughtInput" class="input-field" type="date" />
+
+      <!-- WHEN TO EAT IT -->
+      <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;" id="lblRecWhenEat">When to Eat (Sets Daily Alarm)</label>
+      <div class="slot-grid">
+        <button class="slot-pill" type="button" data-slot="morning">&#127749; Morning<br><small>08:00</small></button>
+        <button class="slot-pill" type="button" data-slot="afternoon">&#9728;&#65039; Afternoon<br><small>14:00</small></button>
+        <button class="slot-pill" type="button" data-slot="night">&#127769; Night<br><small>21:00</small></button>
+      </div>
+      <div class="field-row">
+        <select id="recMealSelect" class="input-field">
+          <option value="after_food">After Food</option>
+          <option value="before_food">Before Food</option>
+          <option value="with_food">With Food</option>
+          <option value="as_needed">As Needed</option>
+        </select>
+        <input id="recCustomTime" class="input-field" type="time" placeholder="Custom time" />
+      </div>
+
+      <!-- PRESCRIPTION PHOTO ATTACHMENT -->
+      <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;" id="lblRecRxPhoto">Doctor's Prescription Photo</label>
+      <div id="recRxPreviewWrap" class="photo-preview-row" style="display:none;">
+        <img id="recRxImg" alt="Prescription" onclick="openPhotoViewer(this.src, 'Prescription Photo')" />
+        <div style="flex:1; min-width:0;">
+          <strong style="display:block;font-size:12px;color:#6ee7b7;">Prescription Attached</strong>
+          <span style="font-size:11px;color:#94a3b8;">Tap image to zoom full screen</span>
+        </div>
+        <button id="recClearRxBtn" class="pill-btn" type="button">&times;</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <button id="recRxCamBtn" class="btn btn-info btn-sm" type="button">&#128247; Snap Prescription</button>
+        <button id="recRxGalBtn" class="btn btn-sm" type="button">&#128444; Gallery Rx</button>
+      </div>
+
+      <input id="recNotesInput" class="input-field" type="text" placeholder="Notes (e.g. 1 tablet, Dr. Sharma, 5 days course)" />
+
+      <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:6px;">
+        <button id="saveRecordBtn" class="btn btn-primary" type="button">&#9989; Save Medicine &amp; Alerts</button>
+        <button id="deleteRecordBtn" class="btn btn-danger" type="button" style="display:none;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN PHOTO VIEWER MODAL -->
+  <div id="photoViewerModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="photoViewerTitle" style="margin:0; font-size:17px;">Photo</h2>
+          <p id="photoViewerSub" style="margin:3px 0 0; font-size:12px; color:#94a3b8;"></p>
+        </div>
+        <button id="photoViewerClose" class="modal-close" type="button">&times;</button>
+      </div>
+      <div id="photoViewerSwitch" style="display:none; gap:8px; margin-bottom:8px;"></div>
+      <img id="photoViewerImg" class="photo-full-img" alt="Saved medicine or prescription photo" />
     </div>
   </div>
 
@@ -949,14 +1262,19 @@
         statSave: "Avg Savings",
         statOffVal: "Offline",
         statOff: "Ready",
-        scanTitle: "Scan Medicine Strip (OCR)",
-        scanSub: "Snap a strip or prescription to find its generic salt",
-        scanCta: "Scan",
+        scanTitle: "Snap Photo & Record Expiry",
+        scanSub: "Click strip photo to auto-record medicine, expiry date, dose time & prescription",
+        scanCta: "Snap",
         navMeds: "Medicines",
         navFa: "First-Aid",
         navCalc: "Calc / ORS",
         navMaps: "Kendras",
-        navSaved: "Saved",
+        navSaved: "Cabinet",
+        subCabinet: "My Cabinet & Expiry",
+        subSavings: "Savings & Slip",
+        cabSnap: "Click Photo & Record Medicine",
+        recExpiry: "⚠️ Expiry Date (Most Important)",
+        recRecordBtn: "Record Expiry / Photo",
         sortName: "Brand A–Z",
         sortSavings: "Highest Savings %",
         sortPrice: "Lowest Generic ₹",
@@ -1026,14 +1344,19 @@
         statSave: "औसत बचत",
         statOffVal: "ऑफलाइन",
         statOff: "तैयार",
-        scanTitle: "दवा का पत्ता स्कैन करें (OCR)",
-        scanSub: "पत्ते या पर्ची की फोटो लें और जेनेरिक सॉल्ट पाएं",
-        scanCta: "स्कैन",
+        scanTitle: "फोटो लें और एक्सपायरी सेव करें",
+        scanSub: "दवा के पत्ते की फोटो लें — नाम, एक्सपायरी, खाने का समय और पर्ची सेव करें",
+        scanCta: "फोटो लें",
         navMeds: "दवाइयाँ",
         navFa: "प्राथमिक उपचार",
         navCalc: "खुराक / ORS",
         navMaps: "केंद्र",
-        navSaved: "सेव सूची",
+        navSaved: "दवा बॉक्स",
+        subCabinet: "दवा बॉक्स व एक्सपायरी",
+        subSavings: "बचत व पर्ची",
+        cabSnap: "फोटो क्लिक कर दवा रिकॉर्ड करें",
+        recExpiry: "⚠️ एक्सपायरी तारीख (सबसे ज़रूरी)",
+        recRecordBtn: "एक्सपायरी / फोटो सेव करें",
         sortName: "नाम A–Z",
         sortSavings: "सर्वाधिक बचत %",
         sortPrice: "सबसे कम कीमत ₹",
@@ -1345,10 +1668,20 @@
     let profiles = [...DEFAULT_PROFILES];
     let activeProfileId = "self";
     let savedByProfile = { self: {} };
+    let cabinetByProfile = { self: [] }; // profileId -> Array<MedicineRecord>
+    let savedSubtab = "cabinet"; // "cabinet" | "savings"
+    let cabinetFilter = "all"; // "all" | "expired" | "soon" | "rx"
     let reminders = {}; // key: `${profileId}_${medId}` -> { time: "08:00", daysLeft: 15, updatedAt }
     let sosContacts = [];
     let medId = { name: "", blood: "", allergies: "", conditions: "", iceName: "", icePhone: "" };
     let currentRemMedId = null;
+
+    // Draft record modal state
+    let editingRecordId = null;
+    let draftStripPhoto = "";
+    let draftRxPhoto = "";
+    let draftSlots = { morning: false, afternoon: false, night: false };
+    let lastScanData = null;
 
     // CPR Metronome state
     let cprTimer = null;
@@ -1368,6 +1701,8 @@
         const legacy = JSON.parse(localStorage.getItem("medlens_saved") || "{}");
         savedByProfile = { self: legacy || {} };
       }
+      const storedCab = JSON.parse(localStorage.getItem("medlens_cabinet_profiles") || "null");
+      if (storedCab && typeof storedCab === "object") cabinetByProfile = storedCab;
       reminders = JSON.parse(localStorage.getItem("medlens_reminders") || "{}");
       sosContacts = JSON.parse(localStorage.getItem("medlens_sos") || "[]");
       const storedMedId = JSON.parse(localStorage.getItem("medlens_med_id") || "null");
@@ -1382,12 +1717,28 @@
       return savedByProfile[activeProfileId];
     }
 
+    function getActiveCabinet() {
+      if (!Array.isArray(cabinetByProfile[activeProfileId])) cabinetByProfile[activeProfileId] = [];
+      return cabinetByProfile[activeProfileId];
+    }
+
+    function getAllCabinetRecords() {
+      const out = [];
+      Object.keys(cabinetByProfile).forEach((pid) => {
+        if (Array.isArray(cabinetByProfile[pid])) {
+          cabinetByProfile[pid].forEach((r) => out.push({ ...r, profileId: pid }));
+        }
+      });
+      return out;
+    }
+
     function saveState() {
       try {
         localStorage.setItem("medlens_lang", lang);
         localStorage.setItem("medlens_profiles", JSON.stringify(profiles));
         localStorage.setItem("medlens_active_profile", activeProfileId);
         localStorage.setItem("medlens_saved_profiles", JSON.stringify(savedByProfile));
+        localStorage.setItem("medlens_cabinet_profiles", JSON.stringify(cabinetByProfile));
         localStorage.setItem("medlens_reminders", JSON.stringify(reminders));
         localStorage.setItem("medlens_sos", JSON.stringify(sosContacts));
         localStorage.setItem("medlens_med_id", JSON.stringify(medId));
@@ -1678,6 +2029,10 @@
 
       $("lblFamilyTitle").textContent = t("familyTitle");
       $("addProfileBtn").textContent = t("addMember");
+      $("lblSubCabinet").textContent = t("subCabinet");
+      $("lblSubSavings").textContent = t("subSavings");
+      $("lblCabSnap").textContent = t("cabSnap");
+      $("lblRecExpiry").textContent = t("recExpiry");
       $("lblSavingsHeading").textContent = t("savingsHeading");
       $("lblWaSlip").textContent = t("waSlip");
       $("lblPrintSlip").textContent = t("printSlip");
@@ -1840,6 +2195,9 @@
             &#9200; ${rem ? rem.time : t("setReminder")}
           </button>
         </div>
+        <button class="btn btn-full" type="button" onclick="$('detailModal').classList.remove('open'); openRecordModal({ brand: ${JSON.stringify(m.brand)}, generic: ${JSON.stringify(m.generic)}, medId: ${m.id} });">
+          &#128247; ${t("recRecordBtn")}
+        </button>
       `;
       $("detailModal").classList.add("open");
     };
@@ -1855,7 +2213,7 @@
 
     function renderProfileChips() {
       $("profileChips").innerHTML = profiles.map((p) => {
-        const cnt = Object.keys(savedByProfile[p.id] || {}).length;
+        const cnt = Object.keys(savedByProfile[p.id] || {}).length + ((cabinetByProfile[p.id] || []).length);
         return `<button class="chip ${p.id === activeProfileId ? "active" : ""}" type="button" onclick="switchProfile('${escapeHtml(p.id)}')">${escapeHtml(profileLabel(p))}${cnt ? ` (${cnt})` : ""}</button>`;
       }).join("");
     }
@@ -1866,6 +2224,7 @@
       renderProfileChips();
       updateSavedBadge();
       renderMeds();
+      renderCabinet();
       renderSaved();
     };
 
@@ -1875,11 +2234,13 @@
       const id = "p_" + Date.now();
       profiles.push({ id, name: name.trim() });
       savedByProfile[id] = {};
+      cabinetByProfile[id] = [];
       activeProfileId = id;
       saveState();
       renderProfileChips();
       updateSavedBadge();
       renderMeds();
+      renderCabinet();
       renderSaved();
     });
 
@@ -1906,10 +2267,25 @@
     };
 
     function updateSavedBadge() {
-      const count = Object.keys(getActiveSavedMap()).length;
+      const cab = getActiveCabinet();
+      const savedCount = Object.keys(getActiveSavedMap()).length;
+      const allRecs = getAllCabinetRecords();
+      let urgentCount = 0;
+      allRecs.forEach((r) => {
+        const meta = getExpiryMeta(r.expiryDate);
+        if (meta.status === "expired" || meta.status === "soon") urgentCount++;
+      });
       const badge = $("savedBadge");
-      badge.textContent = count;
-      badge.style.display = count > 0 ? "grid" : "none";
+      if (urgentCount > 0) {
+        badge.textContent = "!" + urgentCount;
+        badge.classList.add("urgent");
+        badge.style.display = "grid";
+      } else {
+        const total = cab.length + savedCount;
+        badge.textContent = total;
+        badge.classList.remove("urgent");
+        badge.style.display = total > 0 ? "grid" : "none";
+      }
     }
 
     function formatRefillText(rem) {
@@ -2149,37 +2525,599 @@
       return { matches: scored.slice(0, 6).map((x) => x.med), tokens: uniqueTokens.slice(0, 12) };
     }
 
+    // ---- PRIORITY #1: SMART INDIAN STRIP EXPIRY DATE PARSER & ENGINE ----
+    const MONTH_MAP = {
+      jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+      jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12
+    };
+    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function todayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function endOfMonthIso(year, month) {
+      const lastDay = new Date(year, month, 0).getDate();
+      return `${year}-${String(month).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+    }
+
+    function normalizeYear(y) {
+      const n = parseInt(y, 10);
+      if (isNaN(n)) return null;
+      if (n < 100) return 2000 + n;
+      return n;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return "—";
+      const parts = iso.split("-").map(Number);
+      if (parts.length !== 3 || !parts[0] || !parts[1]) return iso;
+      return `${parts[2]} ${MONTH_NAMES[parts[1] - 1]} ${parts[0]}`;
+    }
+
+    function parseDateCandidatesFromText(text) {
+      const candidates = [];
+      const src = String(text || "");
+      // 1) DD/MM/YYYY or DD-MM-YYYY
+      let m;
+      const dmyRe = /\b(0?[1-9]|[12]\d|3[01])[\/\.\-](0?[1-9]|1[0-2])[\/\.\-](20[2-4]\d|[2-4]\d)\b/g;
+      while ((m = dmyRe.exec(src)) !== null) {
+        const day = parseInt(m[1], 10);
+        const mon = parseInt(m[2], 10);
+        const yr = normalizeYear(m[3]);
+        if (yr >= 2022 && yr <= 2040) {
+          const iso = `${yr}-${String(mon).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          candidates.push({ iso, label: `${day} ${MONTH_NAMES[mon - 1]} ${yr}`, raw: m[0], index: m.index });
+        }
+      }
+      // 2) MM/YYYY or MM/YY or MM-YYYY or MM.YY (not the tail of DD/MM/YYYY)
+      const myRe = /(?<![\/\.\-\d])(0?[1-9]|1[0-2])\s*[\/\.\-]\s*(20[2-4]\d|[2-4]\d)\b/g;
+      while ((m = myRe.exec(src)) !== null) {
+        const mon = parseInt(m[1], 10);
+        const yr = normalizeYear(m[2]);
+        if (yr >= 2022 && yr <= 2040) {
+          candidates.push({ iso: endOfMonthIso(yr, mon), label: `${MONTH_NAMES[mon - 1]} ${yr}`, raw: m[0], index: m.index });
+        }
+      }
+      // 3) MON YYYY or MON-YY or MON.2027 (e.g. AUG 2027, NOV-26, DEC.27)
+      const monRe = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\/\.\-,]*(20[2-4]\d|[2-4]\d)\b/gi;
+      while ((m = monRe.exec(src)) !== null) {
+        const mon = MONTH_MAP[m[1].toLowerCase().slice(0, 3)];
+        const yr = normalizeYear(m[2]);
+        if (mon && yr >= 2022 && yr <= 2040) {
+          candidates.push({ iso: endOfMonthIso(yr, mon), label: `${MONTH_NAMES[mon - 1]} ${yr}`, raw: m[0], index: m.index });
+        }
+      }
+      return candidates;
+    }
+
+    function extractExpiryDate(fullText, lines) {
+      const joined = String(fullText || "");
+      const allLines = Array.isArray(lines) && lines.length ? lines : joined.split(/\r?\n/);
+
+      // Priority A: Explicit EXP / EXPIRY / USE BEFORE / BEST BEFORE line or nearby token
+      const expMarkerRe = /(exp(?:iry)?(?:\s*\.?\s*dt\.?|\s*date)?|use\s*before|best\s*before|\be\s*[:\.])/i;
+      for (let i = 0; i < allLines.length; i++) {
+        const line = allLines[i];
+        const match = expMarkerRe.exec(line);
+        if (match) {
+          // Search remainder of this line + next line (often date wraps onto next line on strips)
+          const windowText = line.slice(match.index) + " " + (allLines[i + 1] || "");
+          const cands = parseDateCandidatesFromText(windowText);
+          if (cands.length) {
+            // If both MFG and EXP appeared in the same window, pick the latest date
+            cands.sort((a, b) => b.iso.localeCompare(a.iso));
+            return { ...cands[0], confidence: "high" };
+          }
+        }
+      }
+
+      // Priority B: Any valid dates found on strip — on Indian strips MFG + EXP appear together; latest is EXP
+      const allCands = parseDateCandidatesFromText(joined);
+      if (allCands.length) {
+        allCands.sort((a, b) => b.iso.localeCompare(a.iso));
+        return { ...allCands[0], confidence: "inferred" };
+      }
+      return null;
+    }
+
+    function getExpiryMeta(iso) {
+      if (!iso) {
+        return {
+          status: "none",
+          daysLeft: 99999,
+          cls: "exp-none",
+          badge: lang === "hi" ? "एक्सपायरी सेट नहीं" : "No expiry set",
+          detail: lang === "hi" ? "कृपया एक्सपायरी तारीख जोड़ें" : "Add expiry date to enable alerts"
+        };
+      }
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const parts = iso.split("-").map(Number);
+      const expTime = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+      const daysLeft = Math.round((expTime - todayStart) / 86400000);
+      const nice = formatDisplayDate(iso);
+
+      if (daysLeft < 0) {
+        const ago = Math.abs(daysLeft);
+        return {
+          status: "expired",
+          daysLeft,
+          cls: "exp-expired",
+          badge: lang === "hi" ? `❌ एक्सपायर (${ago} दिन पहले)` : `❌ EXPIRED (${ago}d ago)`,
+          detail: lang === "hi" ? `${nice} को एक्सपायर — इसे बिल्कुल न खाएं!` : `Expired on ${nice} — Do NOT consume!`
+        };
+      }
+      if (daysLeft === 0) {
+        return {
+          status: "expired",
+          daysLeft: 0,
+          cls: "exp-expired",
+          badge: lang === "hi" ? "❌ आज एक्सपायर!" : "❌ EXPIRES TODAY!",
+          detail: lang === "hi" ? `${nice} — खाने से पहले डॉक्टर/फार्मासिस्ट से पूछें` : `Expires today (${nice}) — Do not use`
+        };
+      }
+      if (daysLeft <= 30) {
+        return {
+          status: "soon",
+          daysLeft,
+          cls: "exp-soon",
+          badge: lang === "hi" ? `⚠️ ${daysLeft} दिन में एक्सपायर` : `⚠️ Expires in ${daysLeft}d`,
+          detail: lang === "hi" ? `एक्सपायरी: ${nice}` : `Expires on ${nice}`
+        };
+      }
+      if (daysLeft <= 60) {
+        return {
+          status: "check",
+          daysLeft,
+          cls: "exp-check",
+          badge: lang === "hi" ? `⏳ ${daysLeft} दिन शेष` : `⏳ ${daysLeft} days left`,
+          detail: lang === "hi" ? `एक्सपायरी: ${nice}` : `Exp: ${nice}`
+        };
+      }
+      const months = Math.round(daysLeft / 30);
+      return {
+        status: "safe",
+        daysLeft,
+        cls: "exp-safe",
+        badge: lang === "hi" ? `✅ सुरक्षित (${months} माह शेष)` : `✅ Valid (${months} mo left)`,
+        detail: lang === "hi" ? `एक्सपायरी: ${nice}` : `Exp: ${nice}`
+      };
+    }
+
+    function syncRecordAlarms(rec) {
+      if (!window.MedLensAndroid) return;
+      const profName = profileLabel(getActiveProfile());
+      const mealMap = {
+        before_food: lang === "hi" ? "खाने से पहले" : "Before Food",
+        after_food: lang === "hi" ? "खाने के बाद" : "After Food",
+        with_food: lang === "hi" ? "खाने के साथ" : "With Food",
+        as_needed: lang === "hi" ? "ज़रूरत पड़ने पर" : "As Needed"
+      };
+      const mealTxt = mealMap[rec.mealTiming] || "After Food";
+
+      // Cancel old alarms for this record first
+      cancelRecordAlarms(rec.id);
+
+      // 1) Schedule proactive EXPIRY notifications (30 days before, 7 days before, and Expiry Day at 9:00 AM)
+      if (rec.expiryDate && typeof window.MedLensAndroid.scheduleExpiryAlert === "function") {
+        const parts = rec.expiryDate.split("-").map(Number);
+        const expDate = new Date(parts[0], parts[1] - 1, parts[2], 9, 0, 0).getTime();
+        const nice = formatDisplayDate(rec.expiryDate);
+        const checkpoints = [
+          { suf: "exp30", daysBefore: 30, title: `⚠️ Expiring in 30 days: ${rec.brand}`, body: `${rec.brand} (${profName}) expires on ${nice}. Plan a refill.` },
+          { suf: "exp7", daysBefore: 7, title: `🚨 Expiring in 7 days: ${rec.brand}`, body: `${rec.brand} (${profName}) expires on ${nice}. Check strip before taking.` },
+          { suf: "exp0", daysBefore: 0, title: `❌ EXPIRED TODAY: ${rec.brand}`, body: `${rec.brand} (${profName}) expired on ${nice}. Do NOT consume.` }
+        ];
+        checkpoints.forEach((cp) => {
+          const triggerAt = expDate - cp.daysBefore * 86400000;
+          if (triggerAt > Date.now() + 10000) {
+            window.MedLensAndroid.scheduleExpiryAlert(`rec_${rec.id}_${cp.suf}`, cp.title, cp.body, triggerAt);
+          }
+        });
+      }
+
+      // 2) Schedule daily EATING TIME alarms
+      if (typeof window.MedLensAndroid.scheduleReminder === "function") {
+        const slotTimes = [];
+        if (rec.slots && rec.slots.morning) slotTimes.push({ k: "m", time: "08:00" });
+        if (rec.slots && rec.slots.afternoon) slotTimes.push({ k: "a", time: "14:00" });
+        if (rec.slots && rec.slots.night) slotTimes.push({ k: "n", time: "21:00" });
+        if (rec.customTime) slotTimes.push({ k: "c", time: rec.customTime });
+
+        slotTimes.forEach((st) => {
+          const [hh, mm] = st.time.split(":").map((n) => parseInt(n, 10) || 0);
+          const title = `MedLens (${profName}): Eat ${rec.brand}`;
+          const body = `${rec.generic || rec.brand} • ${mealTxt}` + (rec.expiryDate ? ` • Exp: ${formatDisplayDate(rec.expiryDate)}` : "");
+          window.MedLensAndroid.scheduleReminder(`rec_${rec.id}_${st.k}`, title, body, hh, mm);
+        });
+      }
+    }
+
+    function cancelRecordAlarms(recId) {
+      if (!window.MedLensAndroid || typeof window.MedLensAndroid.cancelReminder !== "function") return;
+      ["exp30", "exp7", "exp0", "m", "a", "n", "c"].forEach((suf) => {
+        window.MedLensAndroid.cancelReminder(`rec_${recId}_${suf}`);
+      });
+    }
+
+    function renderHomeExpiryBanner() {
+      const wrap = $("homeExpiryBanner");
+      if (!wrap) return;
+      const all = getAllCabinetRecords();
+      let expiredCnt = 0;
+      let soonCnt = 0;
+      let mostUrgent = null;
+      all.forEach((r) => {
+        const meta = getExpiryMeta(r.expiryDate);
+        if (meta.status === "expired") {
+          expiredCnt++;
+          if (!mostUrgent || meta.daysLeft < mostUrgent.daysLeft) mostUrgent = { rec: r, meta };
+        } else if (meta.status === "soon") {
+          soonCnt++;
+          if (!mostUrgent || (mostUrgent.meta.status !== "expired" && meta.daysLeft < mostUrgent.meta.daysLeft)) {
+            mostUrgent = { rec: r, meta };
+          }
+        }
+      });
+
+      if (expiredCnt === 0 && soonCnt === 0) {
+        wrap.innerHTML = "";
+        return;
+      }
+      const cls = expiredCnt > 0 ? "alert-box alert-danger" : "alert-box";
+      const headline = expiredCnt > 0
+        ? (lang === "hi" ? `❌ ${expiredCnt} दवा एक्सपायर हो चुकी है!` : `❌ ${expiredCnt} Medicine(s) EXPIRED!`)
+        : (lang === "hi" ? `⚠️ ${soonCnt} दवा जल्द एक्सपायर होने वाली है!` : `⚠️ ${soonCnt} Medicine(s) Expiring Soon!`);
+      const sub = mostUrgent
+        ? `${mostUrgent.rec.brand} — ${mostUrgent.meta.detail}`
+        : "";
+      wrap.innerHTML = `
+        <div class="${cls}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;" onclick="jumpToCabinet('${expiredCnt > 0 ? "expired" : "soon"}')">
+          <div>
+            <strong>${escapeHtml(headline)}</strong>
+            <div style="font-size:11px;margin-top:2px;">${escapeHtml(sub)}</div>
+          </div>
+          <span class="pill-btn" style="flex-shrink:0;">${lang === "hi" ? "देखें" : "Check"}</span>
+        </div>
+      `;
+    }
+
+    window.jumpToCabinet = function (filterKey) {
+      cabinetFilter = filterKey || "all";
+      setSavedSubtab("cabinet");
+      document.querySelector('.nav-btn[data-tab="saved"]').click();
+      renderCabinet();
+    };
+
+    function setSavedSubtab(tab) {
+      savedSubtab = tab;
+      $("subtabCabinetBtn").classList.toggle("active", tab === "cabinet");
+      $("subtabSavingsBtn").classList.toggle("active", tab === "savings");
+      $("subpanel-cabinet").style.display = tab === "cabinet" ? "block" : "none";
+      $("subpanel-savings").style.display = tab === "savings" ? "block" : "none";
+    }
+
+    function mealLabel(code) {
+      const en = { before_food: "Before Food", after_food: "After Food", with_food: "With Food", as_needed: "As Needed" };
+      const hi = { before_food: "खाने से पहले", after_food: "खाने के बाद", with_food: "खाने के साथ", as_needed: "ज़रूरत पर" };
+      return (lang === "hi" ? hi[code] : en[code]) || en.after_food;
+    }
+
+    function renderCabinet() {
+      const list = getActiveCabinet();
+      let expCount = 0, soonCount = 0, safeCount = 0;
+      const enriched = list.map((r) => {
+        const meta = getExpiryMeta(r.expiryDate);
+        if (meta.status === "expired") expCount++;
+        else if (meta.status === "soon") soonCount++;
+        else if (meta.status === "safe" || meta.status === "check") safeCount++;
+        return { rec: r, meta };
+      });
+
+      // Sort soonest / already expired FIRST!
+      enriched.sort((a, b) => a.meta.daysLeft - b.meta.daysLeft);
+
+      $("expiryDashWrap").innerHTML = `
+        <div class="exp-tile danger" onclick="setCabinetFilter('expired')">
+          <strong>${expCount}</strong>
+          <span>${lang === "hi" ? "एक्सपायर" : "Expired"}</span>
+        </div>
+        <div class="exp-tile warn" onclick="setCabinetFilter('soon')">
+          <strong>${soonCount}</strong>
+          <span>${lang === "hi" ? "≤30 दिन" : "≤30 Days"}</span>
+        </div>
+        <div class="exp-tile safe" onclick="setCabinetFilter('all')">
+          <strong>${safeCount}</strong>
+          <span>${lang === "hi" ? "सुरक्षित" : "Valid"}</span>
+        </div>
+      `;
+
+      const filters = [
+        { k: "all", en: `All (${list.length})`, hi: `सभी (${list.length})` },
+        { k: "expired", en: `Expired (${expCount})`, hi: `एक्सपायर (${expCount})` },
+        { k: "soon", en: `Expiring Soon (${soonCount})`, hi: `जल्द एक्सपायर (${soonCount})` },
+        { k: "rx", en: `With Rx (${list.filter((r) => r.rxPhoto).length})`, hi: `पर्ची सहित (${list.filter((r) => r.rxPhoto).length})` }
+      ];
+      $("cabinetFilterChips").innerHTML = filters
+        .map((f) => `<button class="chip ${cabinetFilter === f.k ? "active" : ""}" type="button" onclick="setCabinetFilter('${f.k}')">${lang === "hi" ? f.hi : f.en}</button>`)
+        .join("");
+
+      const visible = enriched.filter(({ rec, meta }) => {
+        if (cabinetFilter === "expired") return meta.status === "expired";
+        if (cabinetFilter === "soon") return meta.status === "soon" || meta.status === "check";
+        if (cabinetFilter === "rx") return Boolean(rec.rxPhoto);
+        return true;
+      });
+
+      if (!visible.length) {
+        $("cabinetList").innerHTML = `
+          <div class="section-card">
+            <p style="margin:0;">${list.length
+              ? (lang === "hi" ? "इस फ़िल्टर में कोई दवा नहीं है।" : "No recorded medicines match this filter.")
+              : (lang === "hi" ? "अभी कोई दवा रिकॉर्ड नहीं है। ऊपर 'फोटो क्लिक कर दवा रिकॉर्ड करें' दबाएं — दवा का नाम, एक्सपायरी, खरीद तारीख, खाने का समय और पर्ची की फोटो सब एक साथ सेव हो जाएगी।" : "No medicines recorded yet. Tap 'Click Photo & Record Medicine' above to snap a strip, auto-capture its expiry date, set when to eat it, and attach the prescription photo.")}</p>
+          </div>
+        `;
+        return;
+      }
+
+      $("cabinetList").innerHTML = visible.map(({ rec, meta }) => {
+        const eatTags = [];
+        if (rec.slots && rec.slots.morning) eatTags.push("🌅 08:00");
+        if (rec.slots && rec.slots.afternoon) eatTags.push("☀️ 14:00");
+        if (rec.slots && rec.slots.night) eatTags.push("🌙 21:00");
+        if (rec.customTime) eatTags.push("⏰ " + rec.customTime);
+        const eatStr = eatTags.length ? eatTags.join(" · ") : (lang === "hi" ? "अलार्म सेट नहीं" : "No daily alarm");
+
+        const thumbHtml = rec.stripPhoto
+          ? `<img class="rec-thumb" src="${escapeHtml(rec.stripPhoto)}" alt="Strip" onclick="openRecordPhotos('${escapeHtml(rec.id)}', 'strip')" />`
+          : `<div class="rec-thumb-placeholder">&#128138;</div>`;
+
+        return `
+          <article class="med-card">
+            <div class="rec-head">
+              ${thumbHtml}
+              <div style="flex:1; min-width:0;">
+                <h3 class="med-brand">${escapeHtml(rec.brand)}</h3>
+                ${rec.generic ? `<div style="font-size:12px;color:#6ee7b7;margin-top:2px;">${escapeHtml(rec.generic)}</div>` : ""}
+                <div style="font-size:11px;color:#94a3b8;margin-top:3px;">
+                  ${lang === "hi" ? "खरीदी:" : "Bought:"} <strong>${escapeHtml(formatDisplayDate(rec.boughtDate))}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-banner ${meta.cls}">
+              <span>${escapeHtml(meta.badge)}</span>
+              <span style="font-size:11px;opacity:0.9;">${escapeHtml(rec.expiryDate ? formatDisplayDate(rec.expiryDate) : "")}</span>
+            </div>
+
+            <div class="rec-meta-row">
+              <span class="meta-pill">&#9200; ${escapeHtml(eatStr)}</span>
+              <span class="meta-pill">&#127869;&#65039; ${escapeHtml(mealLabel(rec.mealTiming))}</span>
+              ${rec.notes ? `<span class="meta-pill">&#128221; ${escapeHtml(rec.notes)}</span>` : ""}
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr auto auto; gap:6px; margin-top:10px;" class="no-print">
+              ${rec.rxPhoto
+                ? `<button class="btn btn-info btn-sm" type="button" onclick="openRecordPhotos('${escapeHtml(rec.id)}', 'rx')">&#128196; ${lang === "hi" ? "पर्ची देखें" : "View Prescription"}</button>`
+                : `<button class="btn btn-sm" type="button" onclick="openRecordModalById('${escapeHtml(rec.id)}')">&#128247; ${lang === "hi" ? "पर्ची जोड़ें" : "Add Prescription"}</button>`}
+              <button class="btn btn-sm" type="button" onclick="openRecordModalById('${escapeHtml(rec.id)}')">Edit</button>
+              <button class="btn btn-danger btn-sm" type="button" onclick="deleteCabinetRecord('${escapeHtml(rec.id)}')">&times;</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.setCabinetFilter = function (f) {
+      cabinetFilter = f;
+      renderCabinet();
+    };
+
+    // ---- RECORD MEDICINE MODAL (PHOTO + EXPIRY + BOUGHT + EAT TIME + PRESCRIPTION) ----
+    function updateSlotPillsUI() {
+      document.querySelectorAll(".slot-pill").forEach((btn) => {
+        btn.classList.toggle("active", Boolean(draftSlots[btn.dataset.slot]));
+      });
+    }
+
+    function updateRecExpiryPreview() {
+      const val = $("recExpiryInput").value;
+      const meta = getExpiryMeta(val);
+      const box = $("recExpiryLivePreview");
+      if (!val) {
+        box.innerHTML = lang === "hi"
+          ? "पत्ते पर छपी एक्सपायरी तारीख चुनें (30 दिन, 7 दिन व एक्सपायरी वाले दिन अलर्ट अपने आप लग जाएंगे)।"
+          : "Select or verify expiry date (auto-schedules 30-day, 7-day & expiry-day Android alerts).";
+        return;
+      }
+      box.innerHTML = `<div class="exp-banner ${meta.cls}" style="margin:2px 0 0;"><span>${escapeHtml(meta.badge)}</span><span>${escapeHtml(meta.detail)}</span></div>`;
+    }
+
+    function updateDraftPhotoPreviews() {
+      if (draftStripPhoto) {
+        $("recStripImg").src = draftStripPhoto;
+        $("recStripPreviewWrap").style.display = "flex";
+      } else {
+        $("recStripPreviewWrap").style.display = "none";
+      }
+      if (draftRxPhoto) {
+        $("recRxImg").src = draftRxPhoto;
+        $("recRxPreviewWrap").style.display = "flex";
+      } else {
+        $("recRxPreviewWrap").style.display = "none";
+      }
+    }
+
+    window.openRecordModal = function (prefill) {
+      const p = prefill || {};
+      editingRecordId = p.id || null;
+      draftStripPhoto = p.stripPhoto || "";
+      draftRxPhoto = p.rxPhoto || "";
+      draftSlots = p.slots ? { ...p.slots } : { morning: true, afternoon: false, night: false };
+
+      $("recModalHeading").textContent = editingRecordId
+        ? (lang === "hi" ? "दवा रिकॉर्ड संपादित करें" : "Edit Recorded Medicine")
+        : (lang === "hi" ? "दवा व एक्सपायरी रिकॉर्ड करें" : "Record Medicine & Expiry");
+      $("recModalSub").textContent = `${lang === "hi" ? "प्रोफ़ाइल:" : "Profile:"} ${profileLabel(getActiveProfile())}`;
+
+      $("recExpiryInput").value = p.expiryDate || "";
+      $("recNameInput").value = p.brand || "";
+      $("recGenericInput").value = p.generic || "";
+      $("recBoughtInput").value = p.boughtDate || todayIso();
+      $("recMealSelect").value = p.mealTiming || "after_food";
+      $("recCustomTime").value = p.customTime || "";
+      $("recNotesInput").value = p.notes || "";
+      $("deleteRecordBtn").style.display = editingRecordId ? "inline-flex" : "none";
+
+      updateSlotPillsUI();
+      updateDraftPhotoPreviews();
+      updateRecExpiryPreview();
+      $("recordModal").classList.add("open");
+    };
+
+    window.openRecordModalById = function (recId) {
+      const rec = getActiveCabinet().find((r) => r.id === recId);
+      if (rec) openRecordModal(rec);
+    };
+
+    window.deleteCabinetRecord = function (recId) {
+      const cab = getActiveCabinet();
+      const idx = cab.findIndex((r) => r.id === recId);
+      if (idx === -1) return;
+      const rec = cab[idx];
+      cancelRecordAlarms(rec.id);
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.deletePhotoFile === "function") {
+        if (rec.stripPhoto) window.MedLensAndroid.deletePhotoFile(rec.stripPhoto);
+        if (rec.rxPhoto) window.MedLensAndroid.deletePhotoFile(rec.rxPhoto);
+      }
+      cab.splice(idx, 1);
+      saveState();
+      $("recordModal").classList.remove("open");
+      updateSavedBadge();
+      renderProfileChips();
+      renderHomeExpiryBanner();
+      renderCabinet();
+    };
+
+    window.openPhotoViewer = function (src, title, sub) {
+      if (!src) return;
+      $("photoViewerTitle").textContent = title || "Photo";
+      $("photoViewerSub").textContent = sub || "";
+      $("photoViewerImg").src = src;
+      $("photoViewerSwitch").style.display = "none";
+      $("photoViewerModal").classList.add("open");
+    };
+
+    window.openRecordPhotos = function (recId, initialType) {
+      const rec = getActiveCabinet().find((r) => r.id === recId);
+      if (!rec) return;
+      const sw = $("photoViewerSwitch");
+      const show = (kind) => {
+        const src = kind === "rx" ? rec.rxPhoto : rec.stripPhoto;
+        if (!src) return;
+        $("photoViewerTitle").textContent = `${rec.brand} — ${kind === "rx" ? (lang === "hi" ? "डॉक्टर की पर्ची" : "Prescription Photo") : (lang === "hi" ? "दवा का पत्ता" : "Medicine Strip Photo")}`;
+        $("photoViewerSub").textContent = (rec.expiryDate ? `Exp: ${formatDisplayDate(rec.expiryDate)} • ` : "") + `Bought: ${formatDisplayDate(rec.boughtDate)}`;
+        $("photoViewerImg").src = src;
+      };
+      if (rec.stripPhoto && rec.rxPhoto) {
+        sw.style.display = "flex";
+        sw.innerHTML = `
+          <button class="pill-btn ${initialType !== "rx" ? "active" : ""}" type="button" id="pvStripBtn">&#128138; Strip Photo</button>
+          <button class="pill-btn ${initialType === "rx" ? "active" : ""}" type="button" id="pvRxBtn">&#128196; Prescription</button>
+        `;
+        $("pvStripBtn").onclick = () => { $("pvStripBtn").classList.add("active"); $("pvRxBtn").classList.remove("active"); show("strip"); };
+        $("pvRxBtn").onclick = () => { $("pvRxBtn").classList.add("active"); $("pvStripBtn").classList.remove("active"); show("rx"); };
+      } else {
+        sw.style.display = "none";
+      }
+      show(initialType === "rx" && rec.rxPhoto ? "rx" : (rec.stripPhoto ? "strip" : "rx"));
+      $("photoViewerModal").classList.add("open");
+    };
+
+    window.__onNativeRxPhoto = function (photoUri) {
+      draftRxPhoto = photoUri || "";
+      updateDraftPhotoPreviews();
+    };
+
+    window.__onNativeRxError = function (msg) {
+      alert(msg || "Could not attach prescription photo.");
+    };
+
+    // ---- UPGRADED OCR RESULT HANDLER (DETECTS EXPIRY + MEDICINE + SAVES PHOTO) ----
     window.__onNativeOcrResult = function (payloadStr) {
       try {
         const data = JSON.parse(payloadStr);
         const fullText = data.fullText || "";
         const lines = data.lines || [];
+        const photoUri = data.photoUri || "";
+        const warning = data.warning || "";
         const st = $("scanStatus");
         st.style.display = "block";
 
-        if (!fullText.trim()) {
-          st.innerHTML = `<small>No Text Detected</small><div>Try holding the camera steady in good light and capture the medicine name clearly.</div>`;
+        const expDetected = extractExpiryDate(fullText, lines);
+        const { matches, tokens } = matchOcrToMedicines(fullText, lines);
+        const topMed = matches[0] || null;
+        const guessedBrand = topMed ? topMed.brand : (lines[0] ? lines[0].slice(0, 42) : "");
+        const guessedGeneric = topMed ? topMed.generic : "";
+
+        lastScanData = {
+          brand: guessedBrand,
+          generic: guessedGeneric,
+          expiryDate: expDetected ? expDetected.iso : "",
+          stripPhoto: photoUri
+        };
+
+        // If retake was triggered from Record Modal, update photo & expiry directly
+        if ($("recordModal").classList.contains("open")) {
+          if (photoUri) draftStripPhoto = photoUri;
+          if (expDetected && !$("recExpiryInput").value) {
+            $("recExpiryInput").value = expDetected.iso;
+            updateRecExpiryPreview();
+          }
+          updateDraftPhotoPreviews();
           return;
         }
 
-        const { matches, tokens } = matchOcrToMedicines(fullText, lines);
-        st.innerHTML = `<small>Detected Text</small><div style="font-size:12px;color:#cbd5e1;max-height:70px;overflow-y:auto;">${escapeHtml(lines.slice(0, 8).join(" • "))}</div>`;
+        const expMeta = expDetected ? getExpiryMeta(expDetected.iso) : null;
+        const photoBanner = photoUri
+          ? `<div class="photo-preview-row" style="margin-bottom:8px;">
+               <img src="${escapeHtml(photoUri)}" alt="Captured strip" onclick="openPhotoViewer(this.src, 'Medicine Strip Photo')" />
+               <div style="flex:1;min-width:0;">
+                 <strong style="display:block;font-size:13px;color:#fff;">${escapeHtml(guessedBrand || "Strip Photo Captured")}</strong>
+                 <span style="font-size:11px;color:#6ee7b7;">${escapeHtml(guessedGeneric || (warning || "Tap Record below to save expiry & schedule"))}</span>
+               </div>
+             </div>`
+          : "";
+
+        const expHtml = expDetected
+          ? `<div class="exp-banner ${expMeta.cls}">
+               <span>${lang === "hi" ? "पहचानी गई एक्सपायरी:" : "Detected Expiry:"} ${escapeHtml(expDetected.label)}</span>
+               <span>${escapeHtml(expMeta.badge)}</span>
+             </div>`
+          : `<div class="exp-banner exp-none">
+               <span>${lang === "hi" ? "एक्सपायरी ऑटो-नहीं मिली — नीचे चुनें" : "Expiry not auto-read — set it in Record form"}</span>
+             </div>`;
+
+        st.innerHTML = photoBanner + expHtml +
+          `<button class="btn btn-primary btn-full" type="button" onclick="recordFromLastScan()" style="margin-top:6px;">&#9989; ${lang === "hi" ? "इस दवा को रिकॉर्ड करें (एक्सपायरी + खाने का समय + पर्ची)" : "Record This Medicine (Expiry + Schedule + Rx)"}</button>`;
 
         let html = "";
         if (matches.length) {
-          html += `<small style="display:block;font-size:11px;color:#6ee7b7;text-transform:uppercase;margin:8px 0 4px;">Matched Medicines (${matches.length})</small>`;
+          html += `<small style="display:block;font-size:11px;color:#6ee7b7;text-transform:uppercase;margin:10px 0 4px;">Matched Generic Equivalents (${matches.length})</small>`;
           html += matches.map((m) => `
-            <div class="alt-item" onclick="$('scanModal').classList.remove('open'); openModal(${m.id});" style="cursor:pointer;">
-              <div>
+            <div class="alt-item">
+              <div style="flex:1;cursor:pointer;" onclick="$('scanModal').classList.remove('open'); openModal(${m.id});">
                 <strong style="font-size:14px;color:#fff;">${escapeHtml(m.brand)}</strong>
                 <div style="font-size:12px;color:#10b981;">${escapeHtml(m.generic)}</div>
-                <div style="font-size:11px;color:#94a3b8;">Generic ₹${m.genericPrice} vs Branded ₹${m.brandPrice}</div>
+                <div style="font-size:11px;color:#94a3b8;">Generic ₹${m.genericPrice} vs Branded ₹${m.brandPrice} (-${pctSave(m)}%)</div>
               </div>
-              <span class="save-pill">-${pctSave(m)}%</span>
+              <button class="pill-btn active" type="button" onclick="recordMatchedMed(${m.id})">Record</button>
             </div>
           `).join("");
-        } else {
-          html += `<p style="font-size:12px;color:#fde68a;margin:8px 0;">No exact match in the 500-medicine catalog. Tap any detected word below to search:</p>`;
+        } else if (fullText.trim()) {
+          html += `<p style="font-size:12px;color:#fde68a;margin:8px 0;">Not in 500-medicine catalog — you can still record it with expiry, dose schedule &amp; prescription above!</p>`;
         }
 
         if (tokens.length) {
@@ -2191,6 +3129,24 @@
       } catch (e) {
         window.__onNativeOcrError("Failed to process OCR result.");
       }
+    };
+
+    window.recordFromLastScan = function () {
+      $("scanModal").classList.remove("open");
+      openRecordModal(lastScanData || {});
+    };
+
+    window.recordMatchedMed = function (medIdVal) {
+      const m = MEDICINES.find((x) => x.id === medIdVal);
+      if (!m) return;
+      $("scanModal").classList.remove("open");
+      openRecordModal({
+        brand: m.brand,
+        generic: m.generic,
+        medId: m.id,
+        expiryDate: lastScanData ? lastScanData.expiryDate : "",
+        stripPhoto: lastScanData ? lastScanData.stripPhoto : ""
+      });
     };
 
     window.__onNativeOcrError = function (msg) {
@@ -2454,10 +3410,115 @@
 
     $("scanBtn").addEventListener("click", openScanModal);
     $("bannerScanBtn").addEventListener("click", openScanModal);
+    $("cabinetSnapBtn").addEventListener("click", openScanModal);
+    $("cabinetManualBtn").addEventListener("click", () => openRecordModal({}));
     $("scanCameraBtn").addEventListener("click", () => triggerScan(false));
     $("scanGalleryBtn").addEventListener("click", () => triggerScan(true));
 
-    [["detailModal", "modalClose"], ["scanModal", "scanModalClose"], ["reminderModal", "remModalClose"]].forEach(([mId, cId]) => {
+    $("subtabCabinetBtn").addEventListener("click", () => setSavedSubtab("cabinet"));
+    $("subtabSavingsBtn").addEventListener("click", () => setSavedSubtab("savings"));
+
+    $("recExpiryInput").addEventListener("input", updateRecExpiryPreview);
+    $("recExpiryInput").addEventListener("change", updateRecExpiryPreview);
+
+    document.querySelectorAll(".slot-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.slot;
+        draftSlots[k] = !draftSlots[k];
+        updateSlotPillsUI();
+      });
+    });
+
+    $("recRetakeStripBtn").addEventListener("click", () => {
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.startStripScan === "function") {
+        window.MedLensAndroid.startStripScan(false);
+      }
+    });
+
+    $("recRxCamBtn").addEventListener("click", () => {
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.capturePrescriptionPhoto === "function") {
+        window.MedLensAndroid.capturePrescriptionPhoto(false);
+      } else {
+        alert("Prescription camera capture works inside the MedLens Android APK.");
+      }
+    });
+
+    $("recRxGalBtn").addEventListener("click", () => {
+      if (window.MedLensAndroid && typeof window.MedLensAndroid.capturePrescriptionPhoto === "function") {
+        window.MedLensAndroid.capturePrescriptionPhoto(true);
+      } else {
+        alert("Prescription gallery pick works inside the MedLens Android APK.");
+      }
+    });
+
+    $("recClearRxBtn").addEventListener("click", () => {
+      if (draftRxPhoto && !editingRecordId && window.MedLensAndroid && typeof window.MedLensAndroid.deletePhotoFile === "function") {
+        window.MedLensAndroid.deletePhotoFile(draftRxPhoto);
+      }
+      draftRxPhoto = "";
+      updateDraftPhotoPreviews();
+    });
+
+    $("saveRecordBtn").addEventListener("click", () => {
+      const brand = $("recNameInput").value.trim();
+      const generic = $("recGenericInput").value.trim();
+      const expiryDate = $("recExpiryInput").value || "";
+      const boughtDate = $("recBoughtInput").value || todayIso();
+      const mealTiming = $("recMealSelect").value || "after_food";
+      const customTime = $("recCustomTime").value || "";
+      const notes = $("recNotesInput").value.trim();
+
+      if (!brand && !generic) {
+        alert(lang === "hi" ? "कृपया दवा का नाम लिखें।" : "Please enter the medicine name.");
+        return;
+      }
+
+      const cab = getActiveCabinet();
+      const recObj = {
+        id: editingRecordId || ("rec_" + Date.now()),
+        brand: brand || generic,
+        generic,
+        expiryDate,
+        boughtDate,
+        slots: { ...draftSlots },
+        mealTiming,
+        customTime,
+        stripPhoto: draftStripPhoto,
+        rxPhoto: draftRxPhoto,
+        notes,
+        updatedAt: Date.now()
+      };
+
+      if (editingRecordId) {
+        const idx = cab.findIndex((r) => r.id === editingRecordId);
+        if (idx !== -1) cab[idx] = recObj;
+        else cab.unshift(recObj);
+      } else {
+        cab.unshift(recObj);
+      }
+
+      saveState();
+      syncRecordAlarms(recObj);
+      $("recordModal").classList.remove("open");
+      updateSavedBadge();
+      renderProfileChips();
+      renderHomeExpiryBanner();
+      renderCabinet();
+      setSavedSubtab("cabinet");
+      document.querySelector('.nav-btn[data-tab="saved"]').click();
+    });
+
+    $("deleteRecordBtn").addEventListener("click", () => {
+      if (editingRecordId) deleteCabinetRecord(editingRecordId);
+    });
+
+    [
+      ["detailModal", "modalClose"],
+      ["scanModal", "scanModalClose"],
+      ["recordModal", "recordModalClose"],
+      ["photoViewerModal", "photoViewerClose"],
+      ["reminderModal", "remModalClose"]
+    ].forEach(([mId, cId]) => {
       $(cId).addEventListener("click", () => $(mId).classList.remove("open"));
       $(mId).addEventListener("click", (e) => {
         if (e.target === $(mId)) $(mId).classList.remove("open");
@@ -2473,6 +3534,8 @@
       renderFirstAid();
       renderMedId();
       renderProfileChips();
+      renderHomeExpiryBanner();
+      renderCabinet();
       renderSaved();
     });
 
@@ -2599,6 +3662,8 @@
     renderSosContacts();
     renderOfflineKendras();
     renderProfileChips();
+    renderHomeExpiryBanner();
+    renderCabinet();
     updateSavedBadge();
     renderSaved();
   </script>

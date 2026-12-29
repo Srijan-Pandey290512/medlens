@@ -12,29 +12,39 @@ import androidx.core.app.NotificationCompat;
 
 public class ReminderReceiver extends BroadcastReceiver {
 
-    private static final String CHANNEL_ID = "medlens_pill_reminders";
+    private static final String CHANNEL_PILLS = "medlens_pill_reminders";
+    private static final String CHANNEL_EXPIRY = "medlens_expiry_alerts";
 
     @Override
     public void onReceive(Context context, Intent intent) {
         try {
             String key = intent.getStringExtra("key");
+            String type = intent.getStringExtra("type");
             String title = intent.getStringExtra("title");
             String body = intent.getStringExtra("body");
             int hour = intent.getIntExtra("hour", 8);
             int minute = intent.getIntExtra("minute", 0);
+            boolean isExpiry = "oneshot".equals(type);
 
-            if (title == null || title.isEmpty()) title = "MedLens Medicine Reminder";
-            if (body == null || body.isEmpty()) body = "Time to take your scheduled medicine.";
+            if (title == null || title.isEmpty()) {
+                title = isExpiry ? "MedLens Expiry Alert" : "MedLens Medicine Reminder";
+            }
+            if (body == null || body.isEmpty()) {
+                body = isExpiry ? "Check your medicine expiry date before consuming." : "Time to take your scheduled medicine.";
+            }
 
+            String channelId = isExpiry ? CHANNEL_EXPIRY : CHANNEL_PILLS;
             NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     NotificationChannel ch = new NotificationChannel(
-                            CHANNEL_ID,
-                            "Medicine Reminders",
+                            channelId,
+                            isExpiry ? "Medicine Expiry Alerts" : "Medicine Reminders",
                             NotificationManager.IMPORTANCE_HIGH
                     );
-                    ch.setDescription("Daily offline pill and refill reminders from MedLens");
+                    ch.setDescription(isExpiry
+                            ? "Proactive alerts when recorded medicines are expiring or expired"
+                            : "Daily offline pill reminders from MedLens");
                     ch.enableVibration(true);
                     nm.createNotificationChannel(ch);
                 }
@@ -48,7 +58,7 @@ public class ReminderReceiver extends BroadcastReceiver {
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
                 );
 
-                NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
+                NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                         .setSmallIcon(R.mipmap.ic_launcher)
                         .setContentTitle(title)
                         .setContentText(body)
@@ -60,9 +70,12 @@ public class ReminderReceiver extends BroadcastReceiver {
                 nm.notify(Math.abs((key != null ? key : title).hashCode()), builder.build());
             }
 
-            // Re-schedule for tomorrow at the same time
             if (key != null && !key.isEmpty()) {
-                ReminderScheduler.setNextAlarm(context, key, title, body, hour, minute, true);
+                if (isExpiry) {
+                    ReminderScheduler.removeStored(context, key);
+                } else {
+                    ReminderScheduler.setNextAlarm(context, key, title, body, hour, minute, true);
+                }
             }
         } catch (Throwable ignored) {}
     }

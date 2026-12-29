@@ -7,7 +7,11 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Insets;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -43,6 +47,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -54,6 +60,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private static final int REQ_CAMERA_CAPTURE = 1004;
     private static final int REQ_GALLERY_PICK = 1005;
     private static final int REQ_NOTIF_PERM = 1006;
+    private static final int REQ_RX_CAMERA = 1007;
+    private static final int REQ_RX_GALLERY = 1008;
 
     private static final int BG_COLOR = 0xFF020617;
 
@@ -65,6 +73,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private String pendingGeoOrigin;
     private GeolocationPermissions.Callback pendingGeoCallback;
     private Uri pendingScanPhotoUri;
+    private Uri pendingRxPhotoUri;
+    private boolean pendingCameraForRx = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -250,38 +260,115 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
-    private void launchCameraScan() {
-        try {
-            File scanDir = new File(getCacheDir(), "scans");
-            if (!scanDir.exists()) scanDir.mkdirs();
-            File photoFile = new File(scanDir, "strip_" + System.currentTimeMillis() + ".jpg");
-            pendingScanPhotoUri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", photoFile);
-
-            Intent camIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-            camIntent.putExtra(MediaStore.EXTRA_OUTPUT, pendingScanPhotoUri);
-            camIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            startActivityForResult(camIntent, REQ_CAMERA_CAPTURE);
-        } catch (Throwable e) {
-            notifyOcrError("Unable to open camera on this device.");
+    private void ensureNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
         }
     }
 
-    private void launchGalleryScan() {
+    private void launchCameraCapture(boolean forRx) {
+        try {
+            File scanDir = new File(getCacheDir(), "scans");
+            if (!scanDir.exists()) scanDir.mkdirs();
+            String prefix = forRx ? "rx_tmp_" : "strip_tmp_";
+            File photoFile = new File(scanDir, prefix + System.currentTimeMillis() + ".jpg");
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", photoFile);
+
+            if (forRx) pendingRxPhotoUri = uri;
+            else pendingScanPhotoUri = uri;
+
+            Intent camIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            camIntent.putExtra(MediaStore.EXTRA_OUTPUT, uri);
+            camIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivityForResult(camIntent, forRx ? REQ_RX_CAMERA : REQ_CAMERA_CAPTURE);
+        } catch (Throwable e) {
+            if (forRx) notifyRxError("Unable to open camera.");
+            else notifyOcrError("Unable to open camera on this device.");
+        }
+    }
+
+    private void launchGalleryPick(boolean forRx) {
         try {
             Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
             pick.setType("image/*");
-            startActivityForResult(Intent.createChooser(pick, "Select Medicine Strip Photo"), REQ_GALLERY_PICK);
+            String title = forRx ? "Select Prescription Photo" : "Select Medicine Strip Photo";
+            startActivityForResult(Intent.createChooser(pick, title), forRx ? REQ_RX_GALLERY : REQ_GALLERY_PICK);
         } catch (Throwable e) {
-            notifyOcrError("Unable to open image gallery.");
+            if (forRx) notifyRxError("Unable to open image gallery.");
+            else notifyOcrError("Unable to open image gallery.");
+        }
+    }
+
+    private String savePersistentPhoto(Uri srcUri, String prefix) {
+        try {
+            int rotation = 0;
+            try (InputStream exifIn = getContentResolver().openInputStream(srcUri)) {
+                if (exifIn != null) {
+                    ExifInterface exif = new ExifInterface(exifIn);
+                    int orient = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+                    if (orient == ExifInterface.ORIENTATION_ROTATE_90) rotation = 90;
+                    else if (orient == ExifInterface.ORIENTATION_ROTATE_180) rotation = 180;
+                    else if (orient == ExifInterface.ORIENTATION_ROTATE_270) rotation = 270;
+                }
+            } catch (Throwable ignored) {}
+
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(srcUri)) {
+                if (in == null) return "";
+                BitmapFactory.decodeStream(in, null, bounds);
+            }
+
+            int maxDim = 1440;
+            int sample = 1;
+            int w = bounds.outWidth;
+            int h = bounds.outHeight;
+            while ((w / sample) > maxDim * 2 || (h / sample) > maxDim * 2) {
+                sample *= 2;
+            }
+
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = sample;
+            Bitmap bmp;
+            try (InputStream in2 = getContentResolver().openInputStream(srcUri)) {
+                if (in2 == null) return "";
+                bmp = BitmapFactory.decodeStream(in2, null, opts);
+            }
+            if (bmp == null) return "";
+
+            int bw = bmp.getWidth();
+            int bh = bmp.getHeight();
+            float scale = Math.min(1f, Math.min((float) maxDim / bw, (float) maxDim / bh));
+            if (scale < 1f || rotation != 0) {
+                Matrix m = new Matrix();
+                if (scale < 1f) m.postScale(scale, scale);
+                if (rotation != 0) m.postRotate(rotation);
+                Bitmap transformed = Bitmap.createBitmap(bmp, 0, 0, bw, bh, m, true);
+                if (transformed != bmp) bmp.recycle();
+                bmp = transformed;
+            }
+
+            File dir = new File(getFilesDir(), "medlens_photos");
+            if (!dir.exists()) dir.mkdirs();
+            File outFile = new File(dir, prefix + "_" + System.currentTimeMillis() + ".jpg");
+            try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                bmp.compress(Bitmap.CompressFormat.JPEG, 82, fos);
+            }
+            bmp.recycle();
+            return Uri.fromFile(outFile).toString();
+        } catch (Throwable e) {
+            return "";
         }
     }
 
     private void runOcrOnUri(Uri imageUri) {
+        final String savedPhotoUri = savePersistentPhoto(imageUri, "strip");
         if (textRecognizer == null) {
             try {
                 textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
             } catch (Throwable e) {
-                notifyOcrError("OCR engine could not initialize.");
+                sendOcrFallbackWithPhoto(savedPhotoUri, "OCR engine initializing. Photo saved — enter details below.");
                 return;
             }
         }
@@ -292,6 +379,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                         try {
                             JSONObject payload = new JSONObject();
                             payload.put("fullText", result.getText() != null ? result.getText() : "");
+                            payload.put("photoUri", savedPhotoUri);
                             JSONArray lines = new JSONArray();
                             for (Text.TextBlock block : result.getTextBlocks()) {
                                 for (Text.Line line : block.getLines()) {
@@ -306,17 +394,32 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                             runOnUiThread(() -> webView.evaluateJavascript(
                                     "window.__onNativeOcrResult && window.__onNativeOcrResult(" + jsArg + ");", null));
                         } catch (Throwable e) {
-                            notifyOcrError("Error parsing scanned text.");
+                            sendOcrFallbackWithPhoto(savedPhotoUri, "Photo saved, but could not parse text. Fill details below.");
                         }
                     })
                     .addOnFailureListener(e -> {
                         String msg = (e != null && e.getMessage() != null)
                                 ? e.getMessage()
-                                : "Could not read text from image. Try a clearer photo or check Play Services OCR model.";
-                        notifyOcrError(msg);
+                                : "Photo saved. OCR model needs brief internet once via Play Services — you can still fill details below.";
+                        sendOcrFallbackWithPhoto(savedPhotoUri, msg);
                     });
         } catch (Throwable e) {
-            notifyOcrError("Failed to read captured photo.");
+            sendOcrFallbackWithPhoto(savedPhotoUri, "Photo saved, but OCR could not read text. Fill details below.");
+        }
+    }
+
+    private void sendOcrFallbackWithPhoto(String savedPhotoUri, String warning) {
+        try {
+            JSONObject payload = new JSONObject();
+            payload.put("fullText", "");
+            payload.put("photoUri", savedPhotoUri);
+            payload.put("lines", new JSONArray());
+            payload.put("warning", warning);
+            String jsArg = JSONObject.quote(payload.toString());
+            runOnUiThread(() -> webView.evaluateJavascript(
+                    "window.__onNativeOcrResult && window.__onNativeOcrResult(" + jsArg + ");", null));
+        } catch (Throwable e) {
+            notifyOcrError(warning);
         }
     }
 
@@ -324,6 +427,12 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         String jsArg = JSONObject.quote(msg != null ? msg : "Scan failed");
         runOnUiThread(() -> webView.evaluateJavascript(
                 "window.__onNativeOcrError && window.__onNativeOcrError(" + jsArg + ");", null));
+    }
+
+    private void notifyRxError(String msg) {
+        String jsArg = JSONObject.quote(msg != null ? msg : "Failed to attach prescription photo");
+        runOnUiThread(() -> webView.evaluateJavascript(
+                "window.__onNativeRxError && window.__onNativeRxError(" + jsArg + ");", null));
     }
 
     private void openIntent(Intent intent) {
@@ -351,9 +460,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         } else if (requestCode == REQ_CAMERA_PERM) {
             boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
             if (granted) {
-                launchCameraScan();
+                launchCameraCapture(pendingCameraForRx);
             } else {
-                notifyOcrError("Camera permission denied. You can still pick a photo from Gallery.");
+                if (pendingCameraForRx) notifyRxError("Camera permission denied. Try Gallery instead.");
+                else notifyOcrError("Camera permission denied. You can still pick a photo from Gallery.");
             }
         }
     }
@@ -383,6 +493,26 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             } else {
                 webView.evaluateJavascript("window.__onNativeOcrCancel && window.__onNativeOcrCancel();", null);
             }
+        } else if (requestCode == REQ_RX_CAMERA) {
+            if (resultCode == RESULT_OK && pendingRxPhotoUri != null) {
+                String saved = savePersistentPhoto(pendingRxPhotoUri, "rx");
+                if (!saved.isEmpty()) {
+                    String jsArg = JSONObject.quote(saved);
+                    webView.evaluateJavascript("window.__onNativeRxPhoto && window.__onNativeRxPhoto(" + jsArg + ");", null);
+                } else {
+                    notifyRxError("Could not save prescription photo.");
+                }
+            }
+        } else if (requestCode == REQ_RX_GALLERY) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                String saved = savePersistentPhoto(data.getData(), "rx");
+                if (!saved.isEmpty()) {
+                    String jsArg = JSONObject.quote(saved);
+                    webView.evaluateJavascript("window.__onNativeRxPhoto && window.__onNativeRxPhoto(" + jsArg + ");", null);
+                } else {
+                    notifyRxError("Could not save prescription photo.");
+                }
+            }
         }
     }
 
@@ -399,7 +529,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (webView != null) {
             webView.evaluateJavascript(
                     "(function(){"
-                            + "var modals = ['scanModal','reminderModal','detailModal'];"
+                            + "var modals = ['photoViewerModal','recordModal','scanModal','reminderModal','detailModal'];"
                             + "for (var i = 0; i < modals.length; i++) {"
                             + "  var m = document.getElementById(modals[i]);"
                             + "  if (m && m.classList.contains('open')) { m.classList.remove('open'); return 'handled'; }"
@@ -499,14 +629,45 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         public void startStripScan(boolean fromGallery) {
             runOnUiThread(() -> {
                 if (fromGallery) {
-                    launchGalleryScan();
+                    launchGalleryPick(false);
                     return;
                 }
+                pendingCameraForRx = false;
                 if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                    launchCameraScan();
+                    launchCameraCapture(false);
                 } else {
                     requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA_PERM);
                 }
+            });
+        }
+
+        @JavascriptInterface
+        public void capturePrescriptionPhoto(boolean fromGallery) {
+            runOnUiThread(() -> {
+                if (fromGallery) {
+                    launchGalleryPick(true);
+                    return;
+                }
+                pendingCameraForRx = true;
+                if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    launchCameraCapture(true);
+                } else {
+                    requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA_PERM);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void deletePhotoFile(String fileUri) {
+            runOnUiThread(() -> {
+                try {
+                    if (fileUri == null || !fileUri.startsWith("file://")) return;
+                    File target = new File(Uri.parse(fileUri).getPath());
+                    File allowedDir = new File(getFilesDir(), "medlens_photos");
+                    if (target.getCanonicalPath().startsWith(allowedDir.getCanonicalPath()) && target.exists()) {
+                        target.delete();
+                    }
+                } catch (Throwable ignored) {}
             });
         }
 
@@ -534,11 +695,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         @JavascriptInterface
         public void scheduleReminder(String key, String title, String body, int hour, int minute) {
             runOnUiThread(() -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
-                }
+                ensureNotificationPermission();
                 ReminderScheduler.schedule(MainActivity.this, key, title, body, hour, minute);
+            });
+        }
+
+        @JavascriptInterface
+        public void scheduleExpiryAlert(String key, String title, String body, long triggerAtMillis) {
+            runOnUiThread(() -> {
+                ensureNotificationPermission();
+                ReminderScheduler.scheduleOneShot(MainActivity.this, key, title, body, triggerAtMillis);
             });
         }
 
